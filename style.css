@@ -690,6 +690,217 @@ body {
 .fade-in-delay-2 { animation: fadeInUp 0.6s ease 0.2s forwards; opacity: 0; }
 .fade-in-delay-3 { animation: fadeInUp 0.6s ease 0.3s forwards; opacity: 0; }
 
+/* ===== 通关卡片 ===== */
+.complete-card {
+  background: linear-gradient(135deg, rgba(0,230,118,0.04), rgba(68,138,255,0.04));
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 28px 0;
+}
+
+.complete-card.done {
+  background: linear-gradient(135deg, rgba(0,230,118,0.1), rgba(0,230,118,0.03));
+  border-color: rgba(0,230,118,0.3);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.complete-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.complete-badge.pending {
+  background: rgba(255,145,0,0.1);
+  color: var(--orange);
+  border: 1px solid rgba(255,145,0,0.2);
+}
+
+.complete-card.done .complete-badge {
+  background: rgba(0,230,118,0.15);
+  color: var(--green);
+  border: 1px solid rgba(0,230,118,0.3);
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.complete-hint {
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.complete-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.complete-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.complete-link {
+  display: block;
+  color: var(--green);
+  font-size: 0.82rem;
+  margin-bottom: 4px;
+  word-break: break-all;
+  text-decoration: none;
+}
+
+.complete-link:hover { text-decoration: underline; }
+
+.complete-date {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.complete-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.complete-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-family: 'SF Mono', Consolas, monospace;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.complete-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(0,230,118,0.1);
+}
+
+.complete-note {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* 自动检测链接列表 */
+.auto-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loading-text {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  padding: 8px 0;
+}
+
+.loading-text.error {
+  color: var(--red);
+}
+
+.auto-link-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-wrap: wrap;
+}
+
+.auto-link-item:hover {
+  border-color: var(--green);
+  background: rgba(0,230,118,0.04);
+  transform: translateX(4px);
+}
+
+.auto-link-item.selected {
+  border-color: var(--green);
+  background: rgba(0,230,118,0.08);
+}
+
+.auto-link-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  flex: 1;
+  min-width: 120px;
+}
+
+.auto-link-url {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-family: 'SF Mono', Consolas, monospace;
+  word-break: break-all;
+}
+
+.auto-link-btn {
+  font-size: 0.8rem;
+  color: var(--green);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.complete-undo {
+  flex-shrink: 0;
+}
+
+/* Toast 提示 */
+.cc-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  max-width: 90vw;
+}
+
+.cc-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cc-toast-success {
+  background: linear-gradient(135deg, var(--green), #00b0ff);
+  color: #000;
+}
+
+.cc-toast-warning {
+  background: linear-gradient(135deg, var(--orange), var(--gold));
+  color: #000;
+}
+
+.cc-toast-info {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+}
+
 /* ===== 响应式补充 ===== */
 @media (max-width: 640px) {
   .provider-grid {
@@ -698,5 +909,15 @@ body {
   
   .prompt-card-body pre {
     font-size: 0.8rem;
+  }
+
+  .complete-card.done {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .complete-undo {
+    width: 100%;
+    text-align: center;
   }
 }

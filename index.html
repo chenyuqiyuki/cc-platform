@@ -220,19 +220,19 @@
     <a href="setup.html" class="btn btn-primary">基础部署教程 →</a>
   </div>
   
-  <!-- 进度总览 -->
+  <!-- 进度总览（动态读取 localStorage） -->
   <div class="progress-section">
     <div class="progress-header">
       <span class="progress-label">通关进度</span>
-      <span class="progress-count">2 / 6</span>
+      <span class="progress-count" id="progress-count">0 / 6</span>
     </div>
     <div class="progress-bar-bg">
       <div class="progress-bar-fill" id="progressBar"></div>
     </div>
-    <div class="progress-stats">
-      <div class="stat-item"><span class="stat-dot done"></span> 已通关 2</div>
+    <div class="progress-stats" id="progress-stats">
+      <div class="stat-item"><span class="stat-dot done"></span> 已通关 0</div>
       <div class="stat-item"><span class="stat-dot current"></span> 进行中 1</div>
-      <div class="stat-item"><span class="stat-dot locked"></span> 未解锁 3</div>
+      <div class="stat-item"><span class="stat-dot locked"></span> 未解锁 5</div>
     </div>
   </div>
   
@@ -240,12 +240,12 @@
   <div class="levels" id="level-0">
     
     <!-- 第 0 关 -->
-    <div class="level-card done fade-in">
+    <div class="level-card fade-in" id="level-card-0">
       <div class="level-icon">0</div>
       <div class="level-content">
         <div class="level-header">
           <span class="level-title">贪吃蛇游戏</span>
-          <span class="badge done">✓ 已通关</span>
+          <span class="badge locked">🔒 未解锁</span>
         </div>
         <p class="level-desc">用一句话生成可玩的贪吃蛇游戏，加触屏控制，部署上线。第一次感受"用自然语言写代码"的魔力。</p>
         <div class="skills">
@@ -255,22 +255,22 @@
           <span class="skill-tag">GitHub 部署</span>
         </div>
         <div class="level-actions">
-          <a href="level-0.html" class="btn btn-secondary">📖 查看教程</a>
-          <a href="https://chenyuqiyuki.github.io/snake-game/" target="_blank" class="btn btn-green">🎮 体验作品</a>
+          <a href="level-0.html" class="btn btn-primary">📖 开始这一关</a>
+          <a href="#" target="_blank" class="btn btn-green work-link" style="display:none;">🎮 体验作品</a>
         </div>
         <div class="achievement">🏆 成就解锁：第一个上线的游戏产品</div>
       </div>
     </div>
     
-    <div class="connector active"></div>
+    <div class="connector"></div>
     
     <!-- 第 1 关 -->
-    <div class="level-card done fade-in-delay-1">
+    <div class="level-card fade-in-delay-1" id="level-card-1">
       <div class="level-icon">1</div>
       <div class="level-content">
         <div class="level-header">
           <span class="level-title">个人作品集网页</span>
-          <span class="badge done">✓ 已通关</span>
+          <span class="badge locked">🔒 未解锁</span>
         </div>
         <p class="level-desc">现代设计风格的作品集页面，响应式布局，导航栏、Hero 区、作品展示、技能卡片、滚动入场动画。你的数字名片。</p>
         <div class="skills">
@@ -280,22 +280,22 @@
           <span class="skill-tag">汉堡菜单</span>
         </div>
         <div class="level-actions">
-          <a href="level-1.html" class="btn btn-secondary">📖 查看教程</a>
-          <a href="https://chenyuqiyuki.github.io/portfolio/" target="_blank" class="btn btn-green">🎨 体验作品</a>
+          <a href="level-1.html" class="btn btn-primary">📖 开始这一关</a>
+          <a href="#" target="_blank" class="btn btn-green work-link" style="display:none;">🎨 体验作品</a>
         </div>
         <div class="achievement">🏆 成就解锁：拥有个人数字名片</div>
       </div>
     </div>
     
-    <div class="connector active"></div>
+    <div class="connector"></div>
     
     <!-- 第 2 关 -->
-    <div class="level-card current fade-in-delay-2">
+    <div class="level-card fade-in-delay-2" id="level-card-2">
       <div class="level-icon">2</div>
       <div class="level-content">
         <div class="level-header">
           <span class="level-title">商业落地页</span>
-          <span class="badge current">⚡ 进行中</span>
+          <span class="badge locked">🔒 未解锁</span>
         </div>
         <p class="level-desc">为商家制作推广落地页——奶茶店、餐厅、美容院。包含品牌展示、产品卡片、限时优惠倒计时、顾客评价、留资表单。市场价 ¥500-2000。</p>
         <div class="skills">
@@ -306,14 +306,16 @@
         </div>
         <div class="level-actions">
           <a href="level-2.html" class="btn btn-primary">📖 开始这一关</a>
+          <a href="#" target="_blank" class="btn btn-green work-link" style="display:none;">🎮 体验作品</a>
         </div>
+        <div class="achievement">🏆 成就解锁：第一个能卖钱的产品模板</div>
       </div>
     </div>
     
     <div class="connector"></div>
     
     <!-- 第 3 关 -->
-    <div class="level-card locked fade-in-delay-3">
+    <div class="level-card fade-in-delay-3" id="level-card-3">
       <div class="level-icon">3</div>
       <div class="level-content">
         <div class="level-header">
@@ -328,15 +330,17 @@
           <span class="skill-tag">广告接入</span>
         </div>
         <div class="level-actions">
-          <a href="level-3.html" class="btn btn-secondary">📖 预览教程</a>
+          <a href="level-3.html" class="btn btn-primary">📖 开始这一关</a>
+          <a href="#" target="_blank" class="btn btn-green work-link" style="display:none;">🎮 体验作品</a>
         </div>
+        <div class="achievement">🏆 成就解锁：被动收入种子</div>
       </div>
     </div>
     
     <div class="connector"></div>
     
     <!-- 第 4 关 -->
-    <div class="level-card locked">
+    <div class="level-card" id="level-card-4">
       <div class="level-icon">4</div>
       <div class="level-content">
         <div class="level-header">
@@ -351,15 +355,17 @@
           <span class="skill-tag">定时任务</span>
         </div>
         <div class="level-actions">
-          <a href="level-4.html" class="btn btn-secondary">📖 预览教程</a>
+          <a href="level-4.html" class="btn btn-primary">📖 开始这一关</a>
+          <a href="#" target="_blank" class="btn btn-green work-link" style="display:none;">🎮 体验作品</a>
         </div>
+        <div class="achievement">🏆 成就解锁：高单价技术服务</div>
       </div>
     </div>
     
     <div class="connector"></div>
     
     <!-- 第 5 关 -->
-    <div class="level-card locked">
+    <div class="level-card" id="level-card-5">
       <div class="level-icon">5</div>
       <div class="level-content">
         <div class="level-header">
@@ -374,8 +380,10 @@
           <span class="skill-tag">个人品牌</span>
         </div>
         <div class="level-actions">
-          <a href="level-5.html" class="btn btn-secondary">📖 预览教程</a>
+          <a href="level-5.html" class="btn btn-primary">📖 开始这一关</a>
+          <a href="#" target="_blank" class="btn btn-green work-link" style="display:none;">🎮 体验作品</a>
         </div>
+        <div class="achievement">🏆 成就解锁：个人品牌启动</div>
       </div>
     </div>
     
@@ -389,13 +397,7 @@
   
 </div>
 
-<script>
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      document.getElementById('progressBar').style.width = '33.3%';
-    }, 300);
-  });
-</script>
+<script src="progress.js"></script>
 
 </body>
 </html>

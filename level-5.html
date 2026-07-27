@@ -6,7 +6,7 @@
 <title>第5关 · 知识付费 · Claude Code 创业训练营</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-level="5">
 
 <nav class="navbar">
   <div class="navbar-inner">
@@ -31,9 +31,9 @@
     <p class="subtitle">把你的经历变成内容 — 天花板最高的变现路径</p>
   </div>
   
-  <div class="callout callout-info">
-    <span>🔒</span>
-    <div><strong>通关状态：未解锁</strong> — 完成第4关后开启</div>
+  <div class="callout callout-info" id="level-top-status">
+    <span>🎓</span>
+    <div><strong>第 5 关 · 天花板之路</strong> — 把你的经历变成内容，天花板最高的变现路径</div>
   </div>
   
   <div class="card">
@@ -107,6 +107,9 @@
     </div>
   </div>
   
+  <!-- 通关确认 -->
+  <div id="completion-section"></div>
+
   <div class="footer">
     <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="level-4.html">上一关</a></p>
     <p style="margin-top:8px;">训练始于 2026 年 7 月 27 日 · 每一关都是真实可交付的产品</p>
@@ -114,6 +117,7 @@
   
 </div>
 
+<script src="progress.js"></script>
 <script>
 function copyCode(btn) {
   const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;

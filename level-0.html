@@ -6,7 +6,7 @@
 <title>第0关 · 贪吃蛇游戏 · Claude Code 创业训练营</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-level="0">
 
 <nav class="navbar">
   <div class="navbar-inner">
@@ -31,9 +31,9 @@
     <p class="subtitle">用一句话生成可玩游戏，部署到全球可访问的网址</p>
   </div>
   
-  <div class="callout callout-success">
-    <span>✅</span>
-    <div><strong>通关状态：已完成</strong> — <a href="https://chenyuqiyuki.github.io/snake-game/" target="_blank" style="color:var(--green)">查看通关作品 →</a></div>
+  <div class="callout callout-info" id="level-top-status">
+    <span>🎮</span>
+    <div><strong>第 0 关 · 入门关</strong> — 完成后部署到 GitHub Pages，获得永久可访问的游戏网址</div>
   </div>
   
   <!-- 你将学会 -->
@@ -155,6 +155,9 @@
     </div>
   </div>
   
+  <!-- 通关确认 -->
+  <div id="completion-section"></div>
+
   <div class="footer">
     <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="setup.html">基础部署</a>
       <a href="api-config.html">API配置</a></p>
@@ -162,6 +165,7 @@
   
 </div>
 
+<script src="progress.js"></script>
 <script>
 function copyCode(btn) {
   const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;

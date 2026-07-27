@@ -6,7 +6,7 @@
 <title>第2关 · 商业落地页 · Claude Code 创业训练营</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-level="2">
 
 <nav class="navbar">
   <div class="navbar-inner">
@@ -31,9 +31,9 @@
     <p class="subtitle">为商家制作推广页面，你的第一个可售卖产品（市场价 ¥500-2000）</p>
   </div>
   
-  <div class="callout callout-info">
-    <span>⚡</span>
-    <div><strong>通关状态：进行中</strong> — 这一关完成后你就有了能直接卖钱的产品模板</div>
+  <div class="callout callout-info" id="level-top-status">
+    <span>🧋</span>
+    <div><strong>第 2 关 · 商业变现</strong> — 完成后你就有了能直接卖钱的产品模板</div>
   </div>
   
   <div class="card">
@@ -157,12 +157,16 @@
     </div>
   </div>
   
+  <!-- 通关确认 -->
+  <div id="completion-section"></div>
+
   <div class="footer">
     <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="level-1.html">上一关</a></p>
   </div>
   
 </div>
 
+<script src="progress.js"></script>
 <script>
 function copyCode(btn) {
   const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;

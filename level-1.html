@@ -6,7 +6,7 @@
 <title>第1关 · 个人作品集 · Claude Code 创业训练营</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-level="1">
 
 <nav class="navbar">
   <div class="navbar-inner">
@@ -31,9 +31,9 @@
     <p class="subtitle">打造你的数字名片，以后接单直接发链接</p>
   </div>
   
-  <div class="callout callout-success">
-    <span>✅</span>
-    <div><strong>通关状态：已完成</strong> — <a href="https://chenyuqiyuki.github.io/portfolio/" target="_blank" style="color:var(--green)">查看通关作品 →</a></div>
+  <div class="callout callout-info" id="level-top-status">
+    <span>🎨</span>
+    <div><strong>第 1 关 · 个人名片</strong> — 完成后部署到 GitHub Pages，拥有永久在线的作品集网址</div>
   </div>
   
   <div class="card">
@@ -137,12 +137,16 @@
     </div>
   </div>
   
+  <!-- 通关确认 -->
+  <div id="completion-section"></div>
+
   <div class="footer">
     <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="level-0.html">上一关</a></p>
   </div>
   
 </div>
 
+<script src="progress.js"></script>
 <script>
 function copyCode(btn) {
   const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;

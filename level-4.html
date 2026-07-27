@@ -6,7 +6,7 @@
 <title>第4关 · 自动化脚本 · Claude Code 创业训练营</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-level="4">
 
 <nav class="navbar">
   <div class="navbar-inner">
@@ -31,9 +31,9 @@
     <p class="subtitle">帮企业解决重复劳动 — 单价最高的变现方式（¥2000-10000/单）</p>
   </div>
   
-  <div class="callout callout-info">
-    <span>🔒</span>
-    <div><strong>通关状态：未解锁</strong> — 完成第3关后开启</div>
+  <div class="callout callout-info" id="level-top-status">
+    <span>🤖</span>
+    <div><strong>第 4 关 · 高单价服务</strong> — 帮企业解决重复劳动，单价最高的变现方式</div>
   </div>
   
   <div class="card">
@@ -102,12 +102,16 @@
     <p>• 朋友推荐（企业行政、财务部门最容易有需求）</p>
   </div>
   
+  <!-- 通关确认 -->
+  <div id="completion-section"></div>
+
   <div class="footer">
     <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="level-3.html">上一关</a></p>
   </div>
   
 </div>
 
+<script src="progress.js"></script>
 <script>
 function copyCode(btn) {
   const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;
