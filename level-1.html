@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1关 · 个人作品集 · Claude Code 创业训练营</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html">通关之路</a>
+      <a href="setup.html">基础部署</a>
+      <a href="api-config.html">API配置</a>
+      <a href="level-0.html">第0关</a>
+      <a href="level-1.html" class="active">第1关</a>
+      <a href="level-2.html">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-narrow">
+  
+  <div class="page-header">
+    <div class="breadcrumb"><a href="index.html">首页</a> / 第1关</div>
+    <h1>🎨 第1关 · 个人作品集网页</h1>
+    <p class="subtitle">打造你的数字名片，以后接单直接发链接</p>
+  </div>
+  
+  <div class="callout callout-success">
+    <span>✅</span>
+    <div><strong>通关状态：已完成</strong> — <a href="https://chenyuqiyuki.github.io/portfolio/" target="_blank" style="color:var(--green)">查看通关作品 →</a></div>
+  </div>
+  
+  <div class="card">
+    <h3>🎯 这一关你将学会</h3>
+    <p>• 网页布局和响应式设计（手机/电脑自适应）</p>
+    <p>• CSS 动画效果（淡入、滑动、毛玻璃）</p>
+    <p>• Intersection Observer 滚动入场动画</p>
+    <p>• 汉堡菜单（手机端导航）</p>
+    <p>• 现代网页设计思维</p>
+  </div>
+  
+  <div class="page-header" style="margin-top: 36px;">
+    <h1 style="font-size: 1.4rem;">📋 操作步骤</h1>
+  </div>
+  
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>粘贴提示词</h4>
+        <p>在 Claude Code 里粘贴以下提示词（把 <code>[你的名字]</code> 改成自己的名字）：</p>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>帮我做一个个人作品集网页，保存到 ~/Desktop/portfolio.html。要求：
+1. 单个 HTML 文件，暗色主题，现代设计风格
+2. 顶部导航栏：首页、作品、关于我、联系方式，点击可平滑滚动到对应区域
+3. Hero 区域：大标题"你好，我是 [你的名字]"，副标题写"AI 创作者"，带淡入动画
+4. 作品展示区：展示我的贪吃蛇游戏，放上游戏链接，配一张游戏截图占位图
+5. 技能区：HTML, CSS, JavaScript, Python, Claude Code, GitHub，用标签卡片样式
+6. 联系方式区：邮箱、GitHub 链接
+7. 响应式设计，手机端导航栏变成汉堡菜单
+8. 整体有平滑滚动和入场动画，细节精致</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>预览效果</h4>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>open ~/Desktop/portfolio.html</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>替换真实信息</h4>
+        <p>Claude Code 会用占位邮箱，替换成你的真实邮箱：</p>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>把 portfolio.html 里的 your@email.com 改成我的真实邮箱 xxx@xxx.com</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>部署到 GitHub Pages</h4>
+        <p>创建新仓库 <code>portfolio</code>，上传文件，开启 Pages：</p>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>帮我把 ~/Desktop/portfolio.html 部署到 GitHub Pages，仓库名叫 portfolio</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>🎉 通关！</h4>
+        <p>你拥有了一个永久在线的作品集网址。发给别人就能展示你的作品。</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="page-header" style="margin-top: 36px;">
+    <h1 style="font-size: 1.4rem;">💡 进阶玩法</h1>
+  </div>
+  
+  <div class="card">
+    <div class="code-block prompt">
+      <div class="code-header"><span>试着跟 Claude Code 说这些</span></div>
+      <pre><code>"配色换成蓝紫渐变风格"
+"加一个暗色/亮色主题切换按钮"
+"作品区加一个卡片悬停放大效果"
+"加一个打字机效果的副标题"
+"导航栏滚动时加毛玻璃背景"</code></pre>
+    </div>
+  </div>
+  
+  <div class="callout callout-success" style="margin-top: 36px;">
+    <span>🎓</span>
+    <div>
+      <strong>通关了？进入第 2 关！</strong><br>
+      <a href="level-2.html" style="color: var(--green); text-decoration: underline;">👉 第2关 · 商业落地页</a>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="level-0.html">上一关</a></p>
+  </div>
+  
+</div>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

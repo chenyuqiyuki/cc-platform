@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4关 · 自动化脚本 · Claude Code 创业训练营</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html">通关之路</a>
+      <a href="setup.html">基础部署</a>
+      <a href="api-config.html">API配置</a>
+      <a href="level-0.html">第0关</a>
+      <a href="level-1.html">第1关</a>
+      <a href="level-2.html">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-narrow">
+  
+  <div class="page-header">
+    <div class="breadcrumb"><a href="index.html">首页</a> / 第4关</div>
+    <h1>🤖 第4关 · 自动化脚本服务</h1>
+    <p class="subtitle">帮企业解决重复劳动 — 单价最高的变现方式（¥2000-10000/单）</p>
+  </div>
+  
+  <div class="callout callout-info">
+    <span>🔒</span>
+    <div><strong>通关状态：未解锁</strong> — 完成第3关后开启</div>
+  </div>
+  
+  <div class="card">
+    <h3>🎯 这一关你将学会</h3>
+    <p>• Python 自动化脚本编写</p>
+    <p>• 网页数据爬取（requests + BeautifulSoup）</p>
+    <p>• Excel/CSV 批量处理（pandas）</p>
+    <p>• API 对接和数据格式转换</p>
+    <p>• 定时任务和自动化部署</p>
+  </div>
+  
+  <div class="callout callout-tip">
+    <span>💰</span>
+    <div><strong>变现逻辑：</strong>企业有大量重复劳动需求——批量处理 Excel、采集竞品数据、自动发邮件。用 Claude Code 写脚本，半天交付，收费 ¥2000-10000。</div>
+  </div>
+  
+  <div class="page-header" style="margin-top: 36px;">
+    <h1 style="font-size: 1.4rem;">📋 预习内容</h1>
+  </div>
+  
+  <div class="card">
+    <h3>📊 项目：Excel 批量处理工具</h3>
+    <p>读取多个 Excel 文件，合并、清洗、统计，生成汇总报表。</p>
+  </div>
+  
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>提示词示例</h4>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>帮我写一个 Python 脚本，批量处理 ~/Desktop/sales_data 文件夹下的所有 Excel 文件：
+1. 读取所有 .xlsx 文件
+2. 合并到一个 DataFrame
+3. 按月份汇总销售额
+4. 生成图表（柱状图+折线图）
+5. 输出汇总报表到 ~/Desktop/sales_report.xlsx
+6. 代码要有注释，方便我理解</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>运行和调试</h4>
+        <p>Claude Code 会帮你写好脚本并运行。如果有报错，直接把错误信息粘贴回去，它会自动修复。</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>💡 常见接单场景</h3>
+    <p>• 批量处理 Excel/CSV（数据清洗、格式转换、报表生成）</p>
+    <p>• 网页数据采集（爬取竞品价格、评论、商品信息）</p>
+    <p>• 自动化办公（自动发邮件、整理文件、生成周报）</p>
+    <p>• 微信/飞书机器人（自动回复、消息转发、定时提醒）</p>
+    <p>• 数据格式转换（JSON↔CSV↔Excel↔数据库）</p>
+  </div>
+  
+  <div class="card">
+    <h3>📌 接单渠道</h3>
+    <p>• 猪八戒网、闲鱼挂「Python 自动化脚本」服务</p>
+    <p>• 脉脉、BOSS直抨接企业外包</p>
+    <p>• 朋友推荐（企业行政、财务部门最容易有需求）</p>
+  </div>
+  
+  <div class="footer">
+    <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="level-3.html">上一关</a></p>
+  </div>
+  
+</div>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

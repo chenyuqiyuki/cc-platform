@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code 创业训练营 · 从零到变现</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero {
+    text-align: center;
+    margin-bottom: 48px;
+    padding: 40px 20px;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #ffd700, #ff9100, #ff5252);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+  }
+  .hero .tagline {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+  }
+  .hero .cta-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .progress-section {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--orange), var(--red));
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .progress-label { font-size: 1.1rem; font-weight: 600; }
+  .progress-count { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+  .progress-bar-bg {
+    height: 14px;
+    background: #1a1a2a;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--gold), var(--orange));
+    border-radius: 7px;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 12px var(--gold-glow);
+  }
+  .progress-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .stat-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .stat-dot.done { background: var(--green); box-shadow: 0 0 8px var(--green-glow); }
+  .stat-dot.current { background: var(--blue); animation: pulse 1.5s infinite; }
+  .stat-dot.locked { background: var(--locked); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  
+  .levels { display: flex; flex-direction: column; gap: 20px; }
+  
+  .level-card {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .level-card.done { border-color: var(--green); box-shadow: 0 0 20px rgba(0,230,118,0.12); }
+  .level-card.done::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background: var(--green); }
+  .level-card.current { border-color: var(--blue); box-shadow: 0 0 24px rgba(68,138,255,0.2); animation: cardPulse 3s infinite; }
+  .level-card.current::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background: var(--blue); }
+  @keyframes cardPulse { 0%,100%{box-shadow:0 0 24px rgba(68,138,255,0.2)} 50%{box-shadow:0 0 32px rgba(68,138,255,0.35)} }
+  .level-card.locked { opacity: 0.5; filter: grayscale(0.6); }
+  .level-card.locked::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background: var(--locked); }
+  
+  .level-icon {
+    flex-shrink: 0;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; font-weight: 800;
+    position: relative;
+  }
+  .level-card.done .level-icon { background: linear-gradient(135deg, var(--green), #00b0ff); }
+  .level-card.current .level-icon { background: linear-gradient(135deg, var(--blue), var(--purple)); }
+  .level-card.locked .level-icon { background: var(--locked); color: var(--text-dim); }
+  .level-card.done .level-icon::after { content:'✓'; position:absolute; bottom:-4px; right:-4px; width:22px; height:22px; background:var(--green); border:3px solid var(--bg); border-radius:50%; font-size:0.7rem; display:flex; align-items:center; justify-content:center; color:#000; }
+  .level-card.locked .level-icon::after { content:'🔒'; position:absolute; bottom:-2px; right:-2px; font-size:0.85rem; }
+  
+  .level-content { flex: 1; }
+  .level-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .level-title { font-size: 1.25rem; font-weight: 700; }
+  .level-card.locked .level-title { color: var(--text-dim); }
+  .badge { font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+  .badge.done { background: rgba(0,230,118,0.15); color: var(--green); border: 1px solid rgba(0,230,118,0.3); }
+  .badge.current { background: rgba(68,138,255,0.15); color: var(--blue); border: 1px solid rgba(68,138,255,0.3); }
+  .badge.locked { background: rgba(255,255,255,0.05); color: var(--text-dim); border: 1px solid var(--locked); }
+  .level-desc { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; margin-bottom: 12px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .level-card.done .skill-tag { background: rgba(0,230,118,0.08); color: var(--green); border-color: rgba(0,230,118,0.2); }
+  .level-card.current .skill-tag { background: rgba(68,138,255,0.08); color: var(--blue); border-color: rgba(68,138,255,0.2); }
+  
+  .level-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  
+  .connector { width: 2px; height: 16px; background: var(--card-border); margin: -8px auto -8px 50px; }
+  .connector.active { background: linear-gradient(180deg, var(--green), var(--blue)); }
+  
+  .achievement { margin-top: 12px; padding: 8px 14px; background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,145,0,0.08)); border: 1px solid rgba(255,215,0,0.2); border-radius: 10px; font-size: 0.8rem; color: var(--gold); }
+  
+  .install-banner {
+    background: linear-gradient(135deg, rgba(68,138,255,0.1), rgba(179,136,255,0.1));
+    border: 1px solid rgba(68,138,255,0.2);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .install-banner .install-icon { font-size: 2.5rem; }
+  .install-banner .install-text { flex: 1; min-width: 200px; }
+  .install-banner h3 { font-size: 1.15rem; margin-bottom: 4px; }
+  .install-banner p { color: var(--text-dim); font-size: 0.88rem; }
+  
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.7rem; }
+    .level-card { padding: 20px; gap: 16px; }
+    .level-icon { width: 44px; height: 44px; font-size: 1.1rem; }
+    .level-title { font-size: 1.05rem; }
+    .connector { margin-left: 40px; }
+    .install-banner { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html" class="active">通关之路</a>
+      <a href="setup.html">基础部署</a>
+      <a href="api-config.html">API配置</a>
+      <a href="level-0.html">第0关</a>
+      <a href="level-1.html">第1关</a>
+      <a href="level-2.html">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Claude Code 创业训练营</h1>
+    <p class="tagline">WorkBuddy + Claude Code 协同模式 · 从零基础到用 AI 创造价值 · 6 关通关</p>
+    <div class="cta-group">
+      <a href="setup.html" class="btn btn-primary">🚀 基础部署（从这里开始）</a>
+      <a href="#level-0" class="btn btn-secondary">📋 查看通关路线</a>
+    </div>
+  </div>
+  
+  <!-- 协同模式说明 -->
+  <div class="install-banner" style="background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(179,136,255,0.08)); border-color: rgba(255,215,0,0.2);">
+    <div class="install-icon">🤝</div>
+    <div class="install-text">
+      <h3>WorkBuddy + Claude Code 协同模式</h3>
+      <p>本训练营的核心：每一步都有「复制给 WorkBuddy」的提示词，粘贴过去，WorkBuddy 自动帮你执行。你不需要手动敲命令，只需要描述需求。</p>
+    </div>
+  </div>
+  
+  <!-- 基础部署引导 -->
+  <div class="install-banner">
+    <div class="install-icon">⚡</div>
+    <div class="install-text">
+      <h3>还没装好环境？先做基础部署</h3>
+      <p>WorkBuddy + Claude Code + GitHub 三件套，复制提示词自动安装 → 然后配置 API 连接</p>
+    </div>
+    <a href="setup.html" class="btn btn-primary">基础部署教程 →</a>
+  </div>
+  
+  <!-- 进度总览 -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-label">通关进度</span>
+      <span class="progress-count">2 / 6</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="progress-stats">
+      <div class="stat-item"><span class="stat-dot done"></span> 已通关 2</div>
+      <div class="stat-item"><span class="stat-dot current"></span> 进行中 1</div>
+      <div class="stat-item"><span class="stat-dot locked"></span> 未解锁 3</div>
+    </div>
+  </div>
+  
+  <!-- 关卡列表 -->
+  <div class="levels" id="level-0">
+    
+    <!-- 第 0 关 -->
+    <div class="level-card done fade-in">
+      <div class="level-icon">0</div>
+      <div class="level-content">
+        <div class="level-header">
+          <span class="level-title">贪吃蛇游戏</span>
+          <span class="badge done">✓ 已通关</span>
+        </div>
+        <p class="level-desc">用一句话生成可玩的贪吃蛇游戏，加触屏控制，部署上线。第一次感受"用自然语言写代码"的魔力。</p>
+        <div class="skills">
+          <span class="skill-tag">HTML/CSS/JS</span>
+          <span class="skill-tag">Canvas 绘图</span>
+          <span class="skill-tag">触屏交互</span>
+          <span class="skill-tag">GitHub 部署</span>
+        </div>
+        <div class="level-actions">
+          <a href="level-0.html" class="btn btn-secondary">📖 查看教程</a>
+          <a href="https://chenyuqiyuki.github.io/snake-game/" target="_blank" class="btn btn-green">🎮 体验作品</a>
+        </div>
+        <div class="achievement">🏆 成就解锁：第一个上线的游戏产品</div>
+      </div>
+    </div>
+    
+    <div class="connector active"></div>
+    
+    <!-- 第 1 关 -->
+    <div class="level-card done fade-in-delay-1">
+      <div class="level-icon">1</div>
+      <div class="level-content">
+        <div class="level-header">
+          <span class="level-title">个人作品集网页</span>
+          <span class="badge done">✓ 已通关</span>
+        </div>
+        <p class="level-desc">现代设计风格的作品集页面，响应式布局，导航栏、Hero 区、作品展示、技能卡片、滚动入场动画。你的数字名片。</p>
+        <div class="skills">
+          <span class="skill-tag">响应式布局</span>
+          <span class="skill-tag">CSS 动画</span>
+          <span class="skill-tag">Intersection Observer</span>
+          <span class="skill-tag">汉堡菜单</span>
+        </div>
+        <div class="level-actions">
+          <a href="level-1.html" class="btn btn-secondary">📖 查看教程</a>
+          <a href="https://chenyuqiyuki.github.io/portfolio/" target="_blank" class="btn btn-green">🎨 体验作品</a>
+        </div>
+        <div class="achievement">🏆 成就解锁：拥有个人数字名片</div>
+      </div>
+    </div>
+    
+    <div class="connector active"></div>
+    
+    <!-- 第 2 关 -->
+    <div class="level-card current fade-in-delay-2">
+      <div class="level-icon">2</div>
+      <div class="level-content">
+        <div class="level-header">
+          <span class="level-title">商业落地页</span>
+          <span class="badge current">⚡ 进行中</span>
+        </div>
+        <p class="level-desc">为商家制作推广落地页——奶茶店、餐厅、美容院。包含品牌展示、产品卡片、限时优惠倒计时、顾客评价、留资表单。市场价 ¥500-2000。</p>
+        <div class="skills">
+          <span class="skill-tag">表单设计</span>
+          <span class="skill-tag">营销文案布局</span>
+          <span class="skill-tag">倒计时功能</span>
+          <span class="skill-tag">商业设计思维</span>
+        </div>
+        <div class="level-actions">
+          <a href="level-2.html" class="btn btn-primary">📖 开始这一关</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="connector"></div>
+    
+    <!-- 第 3 关 -->
+    <div class="level-card locked fade-in-delay-3">
+      <div class="level-icon">3</div>
+      <div class="level-content">
+        <div class="level-header">
+          <span class="level-title">实用工具网站</span>
+          <span class="badge locked">🔒 未解锁</span>
+        </div>
+        <p class="level-desc">做一个有用的小工具网站（图片压缩器、简历生成器、表情包生成器），挂广告或收会员费。做一次，持续来流量，真正的被动收入。</p>
+        <div class="skills">
+          <span class="skill-tag">File API</span>
+          <span class="skill-tag">Canvas 图像处理</span>
+          <span class="skill-tag">数据持久化</span>
+          <span class="skill-tag">广告接入</span>
+        </div>
+        <div class="level-actions">
+          <a href="level-3.html" class="btn btn-secondary">📖 预览教程</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="connector"></div>
+    
+    <!-- 第 4 关 -->
+    <div class="level-card locked">
+      <div class="level-icon">4</div>
+      <div class="level-content">
+        <div class="level-header">
+          <span class="level-title">自动化脚本服务</span>
+          <span class="badge locked">🔒 未解锁</span>
+        </div>
+        <p class="level-desc">帮企业或个人写脚本解决重复劳动——批量处理 Excel、网页数据采集、自动化办公、机器人。一单 ¥2000-10000，单价最高。</p>
+        <div class="skills">
+          <span class="skill-tag">Python 自动化</span>
+          <span class="skill-tag">数据爬取</span>
+          <span class="skill-tag">API 对接</span>
+          <span class="skill-tag">定时任务</span>
+        </div>
+        <div class="level-actions">
+          <a href="level-4.html" class="btn btn-secondary">📖 预览教程</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="connector"></div>
+    
+    <!-- 第 5 关 -->
+    <div class="level-card locked">
+      <div class="level-icon">5</div>
+      <div class="level-content">
+        <div class="level-header">
+          <span class="level-title">知识付费产品</span>
+          <span class="badge locked">🔒 未解锁</span>
+        </div>
+        <p class="level-desc">把你的经历变成内容——录教程、写公众号、开课、做社群。教不会编程的人用 AI 写代码，这个市场现在巨大。天花板最高的一条路。</p>
+        <div class="skills">
+          <span class="skill-tag">内容创作</span>
+          <span class="skill-tag">课程设计</span>
+          <span class="skill-tag">社群运营</span>
+          <span class="skill-tag">个人品牌</span>
+        </div>
+        <div class="level-actions">
+          <a href="level-5.html" class="btn btn-secondary">📖 预览教程</a>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- 底部 -->
+  <div class="footer">
+    <p>🎮 Claude Code 创业训练营 · 训练始于 2026 年 7 月 27 日</p>
+    <p style="margin-top:8px;">每一关都是真实可交付的产品，不是练习题 · <a href="https://github.com/chenyuqiyuki">GitHub</a></p>
+  </div>
+  
+</div>
+
+<script>
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('progressBar').style.width = '33.3%';
+    }, 300);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安装指南 · Claude Code 创业训练营</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html">通关之路</a>
+      <a href="install.html" class="active">安装指南</a>
+      <a href="level-0.html">第0关</a>
+      <a href="level-1.html">第1关</a>
+      <a href="level-2.html">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-narrow">
+  
+  <div class="page-header">
+    <div class="breadcrumb"><a href="index.html">首页</a> / 安装指南</div>
+    <h1>🚀 Claude Code 安装指南</h1>
+    <p class="subtitle">5 分钟完成安装配置，开始你的 AI 编程之旅</p>
+  </div>
+  
+  <div class="callout callout-info">
+    <span>💡</span>
+    <div>
+      <strong>什么是 Claude Code？</strong><br>
+      Anthropic 出品的 AI 编程助手，在终端里用自然语言描述需求，它直接帮你写代码、创建文件、运行命令。不用手动写一行代码。
+    </div>
+  </div>
+  
+  <div class="steps">
+    
+    <!-- 步骤 1 -->
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>检查 Node.js 环境</h4>
+        <p>Claude Code 需要 Node.js 18 以上版本。打开终端（按 <code>Command + 空格</code>，输入 <code>Terminal</code>），输入：</p>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>node -v</code></pre>
+        </div>
+        <div class="callout callout-success">
+          <span>✅</span>
+          <div>如果显示 <code>v18.x.x</code> 或更高（如 <code>v22.22.2</code>），说明已安装，跳到步骤 3。</div>
+        </div>
+        <div class="callout callout-warning">
+          <span>⚠️</span>
+          <div>如果显示 <code>command not found</code>，需要先安装 Node.js，继续步骤 2。</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 步骤 2 -->
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>安装 Node.js（仅未安装时需要）</h4>
+        <p>推荐用 Homebrew 安装：</p>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>brew install node</code></pre>
+        </div>
+        <p>或者去官网下载安装包：<a href="https://nodejs.org" target="_blank" style="color:var(--blue)">nodejs.org</a></p>
+        <p>安装完成后验证：</p>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>node -v && npm -v</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 步骤 3 -->
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>安装 Claude Code</h4>
+        <p>在终端执行以下命令，全局安装 Claude Code：</p>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端 — 安装命令</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+        </div>
+        <p>等待 30 秒左右，安装完成。验证版本：</p>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>claude -v</code></pre>
+        </div>
+        <div class="callout callout-success">
+          <span>✅</span>
+          <div>显示版本号（如 <code>2.1.220</code>）说明安装成功！</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 步骤 4 -->
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>配置 API — 方式一：国产模型中转（推荐）</h4>
+        <p>国内用户推荐使用 Anthropic 兼容的中转服务，无需 VPN，支持微信/支付宝付费。常见的有：</p>
+        <div class="card">
+          <h3>🔧 拾光AI接入网关</h3>
+          <p>• 支持全系列 Claude 模型 + 国产模型（DeepSeek/Kimi/豆包/Qwen）</p>
+          <p>• 注册地址：<a href="https://slp.zxzhedu.com" target="_blank" style="color:var(--blue)">slp.zxzhedu.com</a></p>
+          <p>• 注册后在「API Keys」页面创建 Key</p>
+        </div>
+        <p>拿到 API Key 后，将以下配置写入 <code>~/.zshrc</code>：</p>
+        <div class="code-block">
+          <div class="code-header"><span>~/.zshrc</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code># Claude Code 配置
+export ANTHROPIC_BASE_URL=https://你的中转地址
+export ANTHROPIC_AUTH_TOKEN=你的API Key</code></pre>
+        </div>
+        <p>然后让配置生效：</p>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>source ~/.zshrc</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 步骤 5 -->
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>配置 API — 方式二：官方 Anthropic API</h4>
+        <p>如果你有 Anthropic 官方 API Key（需要有海外信用卡注册）：</p>
+        <div class="code-block">
+          <div class="code-header"><span>~/.zshrc</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>export ANTHROPIC_API_KEY=sk-ant-你的官方Key</code></pre>
+        </div>
+        <p>官方 API 不需要设置 <code>BASE_URL</code>，直接设置 Key 即可。</p>
+        <div class="callout callout-warning">
+          <span>⚠️</span>
+          <div>官方 API 需要科学上网，国内用户建议用方式一。</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 步骤 6 -->
+    <div class="step">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <h4>设置默认模型（可选）</h4>
+        <p>如果你的中转服务不支持某些模型，可以在配置文件中指定默认模型：</p>
+        <div class="code-block">
+          <div class="code-header"><span>~/.claude/settings.json</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://你的中转地址",
+    "ANTHROPIC_AUTH_TOKEN": "你的API Key",
+    "API_TIMEOUT_MS": "300000"
+  },
+  "model": "claude-4.6-sonnet"
+}</code></pre>
+        </div>
+        <div class="callout callout-tip">
+          <span>💡</span>
+          <div>也可以在 Claude Code 里输入 <code>/model</code> 随时切换模型。</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 步骤 7 -->
+    <div class="step">
+      <div class="step-number">7</div>
+      <div class="step-content">
+        <h4>跳过官方登录（中转用户必看）</h4>
+        <p>使用中转服务时，Claude Code 首次启动会要求登录官方账号。跳过它：</p>
+        <div class="code-block">
+          <div class="code-header"><span>~/.claude.json</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>{
+  "hasCompletedOnboarding": true
+}</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 步骤 8 -->
+    <div class="step">
+      <div class="step-number">8</div>
+      <div class="step-content">
+        <h4>🚀 启动 Claude Code！</h4>
+        <p>打开一个<strong>新的终端窗口</strong>（让配置生效），输入：</p>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端 — 启动！</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>claude</code></pre>
+        </div>
+        <div class="callout callout-success">
+          <span>🎉</span>
+          <div>看到欢迎界面就说明安装配置全部完成！</div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- 常见问题 -->
+  <div class="page-header" style="margin-top: 48px;">
+    <h1 style="font-size: 1.5rem;">❓ 常见问题</h1>
+  </div>
+  
+  <div class="card">
+    <h3>🔴 <code>zsh: command not found: claude</code></h3>
+    <p>说明 claude 命令不在 PATH 中。找到 npm 全局安装路径：</p>
+    <div class="code-block terminal">
+      <div class="code-header"><span>终端</span></div>
+      <pre><code>npm root -g</code></pre>
+    </div>
+    <p>把对应的 <code>bin</code> 目录加入 <code>~/.zshrc</code>：</p>
+    <div class="code-block">
+      <div class="code-header"><span>~/.zshrc</span></div>
+      <pre><code>export PATH="npm全局bin路径:$PATH"</code></pre>
+    </div>
+    <p>然后 <code>source ~/.zshrc</code> 重新加载。</p>
+  </div>
+  
+  <div class="card">
+    <h3>🔴 <code>503 No available channel for model claude-opus-5</code></h3>
+    <p>你的中转服务不支持该模型。在 Claude Code 里输入 <code>/model</code> 切换到支持的模型（如 <code>claude-4.6-sonnet</code>），或在 <code>~/.claude/settings.json</code> 中设置默认模型。</p>
+  </div>
+  
+  <div class="card">
+    <h3>🔴 <code>command not found: npm</code></h3>
+    <p>Node.js 没有安装或没有加入 PATH。回到步骤 2 安装 Node.js。</p>
+  </div>
+  
+  <div class="card">
+    <h3>🟡 如何切换模型？</h3>
+    <p>在 Claude Code 交互界面输入 <code>/model</code>，会显示可选模型列表。也可以直接输入 <code>/model claude-4.6-sonnet</code> 指定。</p>
+  </div>
+  
+  <!-- 下一步 -->
+  <div class="callout callout-success" style="margin-top: 36px;">
+    <span>🎓</span>
+    <div>
+      <strong>安装完成？开始第 0 关！</strong><br>
+      <a href="level-0.html" style="color: var(--green); text-decoration: underline;">👉 点击这里进入第 0 关 · 贪吃蛇游戏</a>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a></p>
+  </div>
+  
+</div>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '复制';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

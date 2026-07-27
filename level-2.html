@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2关 · 商业落地页 · Claude Code 创业训练营</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html">通关之路</a>
+      <a href="setup.html">基础部署</a>
+      <a href="api-config.html">API配置</a>
+      <a href="level-0.html">第0关</a>
+      <a href="level-1.html">第1关</a>
+      <a href="level-2.html" class="active">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-narrow">
+  
+  <div class="page-header">
+    <div class="breadcrumb"><a href="index.html">首页</a> / 第2关</div>
+    <h1>🧋 第2关 · 商业落地页</h1>
+    <p class="subtitle">为商家制作推广页面，你的第一个可售卖产品（市场价 ¥500-2000）</p>
+  </div>
+  
+  <div class="callout callout-info">
+    <span>⚡</span>
+    <div><strong>通关状态：进行中</strong> — 这一关完成后你就有了能直接卖钱的产品模板</div>
+  </div>
+  
+  <div class="card">
+    <h3>🎯 这一关你将学会</h3>
+    <p>• 表单设计（客户留资功能）</p>
+    <p>• 营销文案布局（限时优惠、用户评价、行动号召）</p>
+    <p>• JavaScript 倒计时功能</p>
+    <p>• CSS 绘制插图（不用图片素材）</p>
+    <p>• 商业页面设计思维</p>
+  </div>
+  
+  <div class="callout callout-tip">
+    <span>💰</span>
+    <div><strong>变现提示：</strong>做完这个模板后，找身边开店的老板（奶茶店、餐厅、美容院），问他们要不要做个推广页。改改文字和配色就能交付，收 ¥500-2000。</div>
+  </div>
+  
+  <div class="page-header" style="margin-top: 36px;">
+    <h1 style="font-size: 1.4rem;">📋 操作步骤</h1>
+  </div>
+  
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>粘贴提示词</h4>
+        <p>在 Claude Code 里粘贴以下提示词：</p>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词 — 复制这段发给 Claude Code</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>帮我做一个奶茶店推广落地页，保存到 ~/Desktop/milktea-landing.html。要求：
+1. 单个 HTML 文件，暖色系（奶茶色+奶油色），精致有食欲感
+2. 顶部：店铺名"茶颜悦色·时光店"，导航栏（首页、招牌饮品、优惠、评价、联系我们）
+3. Hero 区：大标题"每一杯都是慢时光"，副标题"新店开业 全场第二杯半价"，配一杯奶茶的 CSS 绘制插图
+4. 招牌饮品区：4 款饮品卡片（桂花乌龙奶盖、芋泥波波、杨枝甘露、玫瑰荔枝茶），每个有名称、价格、简介、CSS绘制的饮品图
+5. 限时优惠区：开业7天优惠倒计时（用 JavaScript 实现倒计时，从当前时间算7天后）
+6. 顾客评价区：3 条好评卡片，带头像（用 CSS 圆形+首字母）、星级评分、评价文字
+7. 留资表单：姓名、手机号、想试的饮品（下拉选择），提交按钮"预约免费试饮"，提交后用 JavaScript 显示"预约成功"提示
+8. 底部：店铺地址、营业时间、联系方式
+9. 响应式设计，手机端完美适配
+10. 整体有滚动入场动画，按钮有 hover 效果</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>预览效果</h4>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>open ~/Desktop/milktea-landing.html</code></pre>
+        </div>
+        <p>浏览器会打开一个完整的商业级落地页。检查倒计时是否在走、表单提交是否有提示、手机端是否适配。</p>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>微调细节</h4>
+        <p>如果觉得哪里不满意，直接在 Claude Code 里说：</p>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 常见调整</span></div>
+          <pre><code>"奶茶插图太简单了，画得更精致一点"
+"配色再暖一点，加大食欲感"
+"评价区加一条带图的评价"
+"倒计时改成3天而不是7天"
+"表单加一个'期望到店时间'选项"</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>部署到 GitHub Pages</h4>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>帮我把 ~/Desktop/milktea-landing.html 部署到 GitHub Pages，仓库名叫 milktea-landing</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>🎉 通关！</h4>
+        <p>你拥有了一个完整的商业落地页模板。以后有商家找你做推广页，改改文字和配色就能交付。</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="page-header" style="margin-top: 36px;">
+    <h1 style="font-size: 1.4rem;">💰 如何用这个模板赚钱</h1>
+  </div>
+  
+  <div class="card">
+    <h3>📌 接单流程</h3>
+    <p><strong>1. 找客户</strong> — 在闲鱼搜「网页制作」看同行报价，或者直接找身边开店的老板</p>
+    <p><strong>2. 展示模板</strong> — 把你的奶茶店落地页链接发给客户看："类似这样的效果，改一下你们店的信息"</p>
+    <p><strong>3. 报价</strong> — 单页面落地页 ¥500-2000，根据复杂程度定</p>
+    <p><strong>4. 交付</strong> — 在 Claude Code 里说"把奶茶店页面改成 XX店的信息"，10 分钟改完，部署交付</p>
+  </div>
+  
+  <div class="card">
+    <h3>📌 可以扩展的行业</h3>
+    <p>同一个模板，改改就能用在不同行业：</p>
+    <div class="code-block prompt">
+      <div class="code-header"><span>试着让 Claude Code 改成不同行业</span></div>
+      <pre><code>"把这个奶茶店落地页改成日料餐厅的，配色换成红黑色系"
+"改成美容院的，主推项目换成皮肤管理和美甲"
+"改成健身房的，配色换成活力橙色，加一个课程表区"
+"改成培训班的，加一个师资介绍区和免费试听表单"</code></pre>
+    </div>
+  </div>
+  
+  <div class="callout callout-success" style="margin-top: 36px;">
+    <span>🎓</span>
+    <div>
+      <strong>通关了？进入第 3 关！</strong><br>
+      <a href="level-3.html" style="color: var(--green); text-decoration: underline;">👉 第3关 · 实用工具网站</a>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="level-1.html">上一关</a></p>
+  </div>
+  
+</div>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

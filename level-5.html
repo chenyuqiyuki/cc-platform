@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第5关 · 知识付费 · Claude Code 创业训练营</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html">通关之路</a>
+      <a href="setup.html">基础部署</a>
+      <a href="api-config.html">API配置</a>
+      <a href="level-0.html">第0关</a>
+      <a href="level-1.html">第1关</a>
+      <a href="level-2.html">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-narrow">
+  
+  <div class="page-header">
+    <div class="breadcrumb"><a href="index.html">首页</a> / 第5关</div>
+    <h1>🎓 第5关 · 知识付费产品</h1>
+    <p class="subtitle">把你的经历变成内容 — 天花板最高的变现路径</p>
+  </div>
+  
+  <div class="callout callout-info">
+    <span>🔒</span>
+    <div><strong>通关状态：未解锁</strong> — 完成第4关后开启</div>
+  </div>
+  
+  <div class="card">
+    <h3>🎯 这一关你将学会</h3>
+    <p>• 把学习经历转化为内容产品</p>
+    <p>• 教程录制和课程设计</p>
+    <p>• 公众号/小红书内容运营</p>
+    <p>• 付费社群搭建和运营</p>
+    <p>• 个人品牌打造</p>
+  </div>
+  
+  <div class="callout callout-tip">
+    <span>💰</span>
+    <div><strong>为什么这条路最值得做：</strong>你从零到现在不到几小时，这个经历对 99% 的人来说就是超能力。把它记录下来、分享出去，就是有价值的内容。教不会编程的人用 AI 写代码，这个市场现在巨大。</div>
+  </div>
+  
+  <div class="page-header" style="margin-top: 36px;">
+    <h1 style="font-size: 1.4rem;">📋 变现路径</h1>
+  </div>
+  
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>录制教程视频</h4>
+        <p>把你通关的过程录下来：</p>
+        <p>• 「零基础用 AI 做游戏」— 记录第0关的过程</p>
+        <p>• 「1 小时部署自己的网站」— 记录部署过程</p>
+        <p>• 「用 AI 接到第一单」— 记录接单经历</p>
+        <p>发布到 B站、抖音、视频号，积累粉丝。</p>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>写公众号/小红书</h4>
+        <p>分享 Claude Code 使用技巧、踩坑经验、项目展示。用这个训练营的通关经历作为内容素材。</p>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 让 Claude Code 帮你写文章</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>帮我写一篇小红书笔记，主题是"零基础用 AI 5小时做出自己的游戏网站"，800字左右，要有干货、有个人故事、有emoji，结尾引导关注。</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>开课/做社群</h4>
+        <p>积累一定粉丝后：</p>
+        <p>• 开线上课「AI 编程入门训练营」，定价 ¥99-399</p>
+        <p>• 建付费社群，月费 ¥29-99，提供答疑和项目指导</p>
+        <p>• 1v1 辅导，按小时收费 ¥200-500</p>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>打造个人品牌</h4>
+        <p>持续输出内容，建立"AI 编程教练"的人设。你的通关之路本身就是最好的案例——从零基础到做出产品，这个经历就是你的核心竞争力。</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="callout callout-success" style="margin-top: 36px;">
+    <span>🏆</span>
+    <div>
+      <strong>六关全部通关！</strong><br>
+      你已经拥有了用 AI 创造价值的核心能力。建站接单、工具变现、自动化服务、知识付费——四条变现路径，任你选择。
+    </div>
+  </div>
+  
+  <div class="footer">
+    <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="level-4.html">上一关</a></p>
+    <p style="margin-top:8px;">训练始于 2026 年 7 月 27 日 · 每一关都是真实可交付的产品</p>
+  </div>
+  
+</div>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

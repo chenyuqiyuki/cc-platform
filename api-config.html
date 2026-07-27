@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API 配置 · Claude Code 创业训练营</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html">通关之路</a>
+      <a href="setup.html">基础部署</a>
+      <a href="api-config.html" class="active">API配置</a>
+      <a href="level-0.html">第0关</a>
+      <a href="level-1.html">第1关</a>
+      <a href="level-2.html">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-narrow">
+
+  <div class="page-header">
+    <div class="breadcrumb"><a href="index.html">首页</a> / <a href="setup.html">基础部署</a> / API 配置</div>
+    <h1>🔐 API 配置教程</h1>
+    <p class="subtitle">让 Claude Code 连上 AI 大模型 — 选一个方案，复制提示词，WorkBuddy 帮你搞定</p>
+  </div>
+
+  <!-- 为什么需要 API -->
+  <div class="callout callout-info">
+    <span>💡</span>
+    <div>
+      <strong>什么是 API？为什么需要单独配置？</strong><br>
+      Claude Code 本身只是一个工具，它需要连接 AI 大模型才能工作。API Key 就是访问大模型的"钥匙"。<strong>每个人的 Key 都是独立的</strong>，涉及个人账户和费用，不能共用。你需要自己注册一个平台，获取专属 Key。好消息是：最便宜的方案一天只要几毛钱。
+    </div>
+  </div>
+
+  <!-- 方案对比 -->
+  <div class="card">
+    <h3>📊 四种方案对比</h3>
+    <div class="provider-grid">
+      <div class="provider-card" onclick="switchTab('deepseek')" id="card-deepseek">
+        <span class="provider-badge provider-badge-cheap">最便宜</span>
+        <div class="provider-name">🟢 DeepSeek</div>
+        <div class="provider-price">¥1/百万token · 新手首选</div>
+        <div class="provider-desc">国产模型，价格最低，编程能力够用。日常编程一天几毛钱。支持 Anthropic 兼容接口。</div>
+      </div>
+      <div class="provider-card" onclick="switchTab('zhipu')" id="card-zhipu">
+        <span class="provider-badge provider-badge-recommend">教程推荐</span>
+        <div class="provider-name">🔵 智谱 GLM</div>
+        <div class="provider-price">按量付费 · 稳定可靠</div>
+        <div class="provider-desc">原版教程推荐的方案，和 Claude Code 兼容性最好。GLM-4.6 性能强，国内直连。</div>
+      </div>
+      <div class="provider-card" onclick="switchTab('relay')" id="card-relay">
+        <div class="provider-name">🟡 中转服务</div>
+        <div class="provider-price">各平台不同</div>
+        <div class="provider-desc">如拾光AI、OpenRouter 等多协议网关。一个 Key 可访问 Claude/DeepSeek/通义等多种模型。</div>
+      </div>
+      <div class="provider-card" onclick="switchTab('official')" id="card-official">
+        <div class="provider-name">🔴 Anthropic 官方</div>
+        <div class="provider-price">$3-15/百万token</div>
+        <div class="provider-desc">最原汁原味，但需要海外信用卡 + 网络环境。适合有条件的老手。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Tab 内容区 ========== -->
+  <div style="margin-top: 32px;">
+
+    <!-- ===== DeepSeek ===== -->
+    <div class="tab-content active" id="tab-deepseek">
+      <div class="card" style="border-color: rgba(0, 230, 118, 0.3);">
+        <h3>🟢 方案一：DeepSeek（最便宜，推荐新手）</h3>
+        <p>DeepSeek 是国产 AI 模型，编程能力强，价格极低。输入 ¥1/百万 token，输出 ¥2/百万 token，缓存命中只要 ¥0.1。日常编程一天花不了几毛钱。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>注册 DeepSeek 并获取 API Key <span class="step-badge step-badge-manual">手动</span></h4>
+            <p>打开 DeepSeek 开放平台，注册账号并创建 API Key。</p>
+            <div style="margin: 12px 0;">
+              <a href="https://platform.deepseek.com/" class="btn btn-primary" target="_blank">🔗 打开 DeepSeek 平台</a>
+            </div>
+            <div class="card" style="padding: 14px; margin-top: 8px;">
+              <p>1. 访问 <a href="https://platform.deepseek.com/" style="color: var(--green);">platform.deepseek.com</a></p>
+              <p>2. 注册/登录账号（支持手机号）</p>
+              <p>3. 充值 ¥10 即可开始用（新用户可能有免费额度）</p>
+              <p>4. 左侧菜单点「<strong>API Keys</strong>」→「<strong>创建 API Key</strong>」</p>
+              <p>5. 复制生成的 Key（格式类似 <code>sk-xxxxxxxxxxxx</code>）</p>
+            </div>
+            <div class="callout callout-warning">
+              <span>⚠️</span>
+              <div>
+                <strong>Key 只显示一次！</strong>创建后请立刻复制保存，关闭页面后就看不到了。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>配置 Claude Code <span class="step-badge step-badge-auto">复制给 WorkBuddy</span></h4>
+            <p>把下面的提示词复制给 WorkBuddy，<strong>把 <code>你的API_KEY</code> 替换成你刚才复制的 DeepSeek Key</strong>。</p>
+            
+            <div class="prompt-card">
+              <div class="prompt-card-header">
+                <div class="prompt-card-label">
+                  <span class="wb-icon">W</span>
+                  复制以下提示词 → 粘贴给 WorkBuddy（记得替换 API Key）
+                </div>
+                <button class="copy-btn" onclick="copyPrompt(this, 'prompt-ds')">📋 复制</button>
+              </div>
+              <div class="prompt-card-body">
+                <pre id="prompt-ds">帮我配置 Claude Code 使用 DeepSeek API。我的 API Key 是：sk-你的API_KEY
+
+请执行以下操作：
+1. 在 ~/.zshrc 中添加以下环境变量：
+   export ANTHROPIC_BASE_URL=https://api.deepseek.com
+   export ANTHROPIC_API_KEY=sk-你的API_KEY
+2. 创建 ~/.claude/settings.json，写入：
+   {
+     "env": {
+       "ANTHROPIC_BASE_URL": "https://api.deepseek.com",
+       "ANTHROPIC_API_KEY": "sk-你的API_KEY",
+       "API_TIMEOUT_MS": "300000"
+     },
+     "model": "deepseek-chat"
+   }
+3. 创建 ~/.claude.json，写入 {"hasCompletedOnboarding": true} 跳过官方登录
+4. 运行 source ~/.zshrc 让配置生效
+5. 用 curl 测试 API 是否可用，发送一个简单请求验证连通性
+6. 告诉我配置结果</pre>
+              </div>
+            </div>
+
+            <div class="callout callout-tip">
+              <span>📝</span>
+              <div>
+                <strong>关于模型名：</strong>DeepSeek 的模型名是 <code>deepseek-chat</code>。Claude Code 会把这个名字发送给 API，DeepSeek 平台会自动识别。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>验证连通性</h4>
+            <p>WorkBuddy 配置完成后，在终端输入以下命令启动 Claude Code：</p>
+            <div class="code-block terminal">
+              <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+              <pre><code>source ~/.zshrc && claude</code></pre>
+            </div>
+            <p>如果看到 Claude Code 的欢迎界面，输入一句话测试是否能正常回复，说明配置成功！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 智谱 GLM ===== -->
+    <div class="tab-content" id="tab-zhipu">
+      <div class="card" style="border-color: rgba(68, 138, 255, 0.3);">
+        <h3>🔵 方案二：智谱 GLM（教程推荐，稳定可靠）</h3>
+        <p>智谱 GLM 是原版教程推荐的方案，和 Claude Code 兼容性最好。GLM-4.6 性能强，国内直连无需代理。支持 Anthropic 兼容接口。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>注册智谱并获取 API Key <span class="step-badge step-badge-manual">手动</span></h4>
+            <div style="margin: 12px 0;">
+              <a href="https://open.bigmodel.cn/" class="btn btn-primary" target="_blank">🔗 打开智谱开放平台</a>
+            </div>
+            <div class="card" style="padding: 14px; margin-top: 8px;">
+              <p>1. 访问 <a href="https://open.bigmodel.cn/" style="color: var(--blue);">open.bigmodel.cn</a></p>
+              <p>2. 注册/登录账号（手机号即可）</p>
+              <p>3. 新用户有免费 token 额度</p>
+              <p>4. 进入「<strong>API Keys</strong>」页面 →「<strong>添加新 API Key</strong>」</p>
+              <p>5. 复制生成的 Key（格式类似 <code>xxxxxxxx.xxxxxxxx</code>）</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>配置 Claude Code <span class="step-badge step-badge-auto">复制给 WorkBuddy</span></h4>
+            <p>把 <code>你的API_KEY</code> 替换成你的智谱 Key。</p>
+            
+            <div class="prompt-card">
+              <div class="prompt-card-header">
+                <div class="prompt-card-label">
+                  <span class="wb-icon">W</span>
+                  复制以下提示词 → 粘贴给 WorkBuddy
+                </div>
+                <button class="copy-btn" onclick="copyPrompt(this, 'prompt-zp')">📋 复制</button>
+              </div>
+              <div class="prompt-card-body">
+                <pre id="prompt-zp">帮我配置 Claude Code 使用智谱 GLM API。我的 API Key 是：你的智谱API_KEY
+
+请执行以下操作：
+1. 在 ~/.zshrc 中添加以下环境变量：
+   export ANTHROPIC_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+   export ANTHROPIC_API_KEY=你的智谱API_KEY
+2. 创建 ~/.claude/settings.json，写入：
+   {
+     "env": {
+       "ANTHROPIC_BASE_URL": "https://open.bigmodel.cn/api/paas/v4",
+       "ANTHROPIC_API_KEY": "你的智谱API_KEY",
+       "API_TIMEOUT_MS": "300000"
+     }
+   }
+3. 创建 ~/.claude.json，写入 {"hasCompletedOnboarding": true}
+4. 运行 source ~/.zshrc 让配置生效
+5. 用 curl 测试 API 是否可用
+6. 告诉我配置结果</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>验证连通性</h4>
+            <div class="code-block terminal">
+              <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+              <pre><code>source ~/.zshrc && claude</code></pre>
+            </div>
+            <p>启动后输入一句话测试。如果正常回复，说明配置成功。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 中转服务 ===== -->
+    <div class="tab-content" id="tab-relay">
+      <div class="card" style="border-color: rgba(255, 215, 0, 0.3);">
+        <h3>🟡 方案三：中转服务（多模型网关）</h3>
+        <p>中转服务（如拾光AI、OpenRouter 等）是多协议 AI 网关，一个 Key 可以访问 Claude、DeepSeek、通义千问等多种模型。适合想灵活切换模型的用户。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>选择中转平台并注册 <span class="step-badge step-badge-manual">手动</span></h4>
+            <p>常见的中转服务平台：</p>
+            <div class="card" style="padding: 14px; margin-top: 8px;">
+              <p><strong>OpenRouter</strong>（国际）— <a href="https://openrouter.ai" style="color: var(--gold);">openrouter.ai</a></p>
+              <p style="margin-top: 8px;">支持 100+ 模型，包括 Claude 全系列、DeepSeek、通义千问等。价格透明，按量付费。注册后在 Keys 页面创建 API Key。</p>
+              <p style="margin-top: 12px;"><strong>其他国产中转网关</strong></p>
+              <p style="margin-top: 4px;">如果你有其他中转服务的地址和 Key，同样适用下面的配置方法。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>配置 Claude Code <span class="step-badge step-badge-auto">复制给 WorkBuddy</span></h4>
+            <p>把 <code>中转服务地址</code> 和 <code>你的API_KEY</code> 替换成你的实际值。</p>
+            
+            <div class="prompt-card">
+              <div class="prompt-card-header">
+                <div class="prompt-card-label">
+                  <span class="wb-icon">W</span>
+                  复制以下提示词 → 粘贴给 WorkBuddy
+                </div>
+                <button class="copy-btn" onclick="copyPrompt(this, 'prompt-relay')">📋 复制</button>
+              </div>
+              <div class="prompt-card-body">
+                <pre id="prompt-relay">帮我配置 Claude Code 使用中转服务 API。
+
+中转服务地址（Base URL）：中转服务地址
+我的 API Key：你的API_KEY
+
+请执行以下操作：
+1. 在 ~/.zshrc 中添加以下环境变量：
+   export ANTHROPIC_BASE_URL=中转服务地址
+   export ANTHROPIC_AUTH_TOKEN=你的API_KEY
+2. 创建 ~/.claude/settings.json，写入：
+   {
+     "env": {
+       "ANTHROPIC_BASE_URL": "中转服务地址",
+       "ANTHROPIC_AUTH_TOKEN": "你的API_KEY",
+       "API_TIMEOUT_MS": "300000"
+     }
+   }
+3. 创建 ~/.claude.json，写入 {"hasCompletedOnboarding": true}
+4. 运行 source ~/.zshrc 让配置生效
+5. 用 curl 调用 /v1/models 接口查看支持哪些模型
+6. 用 curl 发一个简单消息测试 API 是否可用
+7. 告诉我可用的模型列表和测试结果</pre>
+              </div>
+            </div>
+
+            <div class="callout callout-warning">
+              <span>⚠️</span>
+              <div>
+                <strong>注意：设置默认模型！</strong><br>
+                中转服务可能不支持 Claude Code 默认的 <code>claude-opus-5</code> 模型。配置完成后，如果 Claude Code 报 <code>503 No available channel</code> 错误，把下面的提示词发给 WorkBuddy：
+              </div>
+            </div>
+
+            <div class="prompt-card" style="margin-top: 12px;">
+              <div class="prompt-card-header">
+                <div class="prompt-card-label">
+                  <span class="wb-icon">W</span>
+                  遇到 503 错误时复制这段 → 粘贴给 WorkBuddy
+                </div>
+                <button class="copy-btn" onclick="copyPrompt(this, 'prompt-fix')">📋 复制</button>
+              </div>
+              <div class="prompt-card-body">
+                <pre id="prompt-fix">Claude Code 报 503 No available channel 错误。请帮我修复：
+1. 查看 ~/.claude/settings.json 当前配置
+2. 把默认模型改成中转服务支持的模型（比如 claude-4.6-sonnet 或 deepseek-chat）
+3. 在 settings.json 中添加 "model" 字段指定默认模型
+4. 告诉我改成了什么模型</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Anthropic 官方 ===== -->
+    <div class="tab-content" id="tab-official">
+      <div class="card" style="border-color: rgba(255, 82, 82, 0.3);">
+        <h3>🔴 方案四：Anthropic 官方 API</h3>
+        <p>最原汁原味的体验，但需要海外信用卡 + 网络环境。适合有条件的老手。</p>
+      </div>
+
+      <div class="callout callout-warning">
+        <span>⚠️</span>
+        <div>
+          <strong>前置条件：</strong><br>
+          1. 需要能访问 <code>api.anthropic.com</code> 的网络环境<br>
+          2. 需要海外信用卡（Visa/Mastercard）<br>
+          3. 价格：Claude Sonnet $3/$15 百万token，Opus $15/$75 百万token
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>获取 Anthropic API Key <span class="step-badge step-badge-manual">手动</span></h4>
+            <div style="margin: 12px 0;">
+              <a href="https://console.anthropic.com/" class="btn btn-primary" target="_blank">🔗 打开 Anthropic Console</a>
+            </div>
+            <div class="card" style="padding: 14px; margin-top: 8px;">
+              <p>1. 访问 <a href="https://console.anthropic.com/" style="color: var(--red);">console.anthropic.com</a></p>
+              <p>2. 注册账号（需要海外手机号验证）</p>
+              <p>3. 绑定信用卡，充值余额</p>
+              <p>4. 进入「<strong>API Keys</strong>」→「<strong>Create Key</strong>」</p>
+              <p>5. 复制 Key（格式 <code>sk-ant-xxxxx</code>）</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>配置 Claude Code <span class="step-badge step-badge-auto">复制给 WorkBuddy</span></h4>
+            
+            <div class="prompt-card">
+              <div class="prompt-card-header">
+                <div class="prompt-card-label">
+                  <span class="wb-icon">W</span>
+                  复制以下提示词 → 粘贴给 WorkBuddy
+                </div>
+                <button class="copy-btn" onclick="copyPrompt(this, 'prompt-anthropic')">📋 复制</button>
+              </div>
+              <div class="prompt-card-body">
+                <pre id="prompt-anthropic">帮我配置 Claude Code 使用 Anthropic 官方 API。我的 API Key 是：sk-ant-你的KEY
+
+请执行以下操作：
+1. 在 ~/.zshrc 中添加：
+   export ANTHROPIC_API_KEY=sk-ant-你的KEY
+2. 不需要设置 ANTHROPIC_BASE_URL（官方默认就是 api.anthropic.com）
+3. 创建 ~/.claude/settings.json，写入：
+   {
+     "env": {
+       "ANTHROPIC_API_KEY": "sk-ant-你的KEY",
+       "API_TIMEOUT_MS": "300000"
+     }
+   }
+4. 运行 source ~/.zshrc
+5. 验证配置是否正确
+6. 告诉我配置结果</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 通用排错 -->
+  <div class="card" style="margin-top: 40px;">
+    <h3>🔧 通用排错</h3>
+    
+    <p><strong>Q: 启动后报 503 No available channel</strong></p>
+    <p>你的中转服务不支持 Claude Code 默认的 <code>claude-opus-5</code> 模型。把「遇到 503 错误」那段提示词发给 WorkBuddy，它会帮你切换到支持的模型。</p>
+    
+    <p style="margin-top: 16px;"><strong>Q: 启动后要求登录 Anthropic 账号</strong></p>
+    <p>说明 <code>~/.claude.json</code> 没有正确写入 <code>hasCompletedOnboarding: true</code>。把这个问题发给 WorkBuddy，它会帮你修复。</p>
+    
+    <p style="margin-top: 16px;"><strong>Q: claude 命令找不到（command not found）</strong></p>
+    <p>Claude Code 安装路径没在 PATH 里。发给 WorkBuddy：<code>"claude 命令找不到，帮我把它加到 PATH"</code>。</p>
+    
+    <p style="margin-top: 16px;"><strong>Q: API 测试正常但 Claude Code 里用不了</strong></p>
+    <p>可能是环境变量没生效。在终端运行 <code>source ~/.zshrc</code> 后重试。如果还不行，重启终端窗口。</p>
+    
+    <p style="margin-top: 16px;"><strong>Q: 响应很慢或超时</strong></p>
+    <p>在 <code>~/.claude/settings.json</code> 里加上 <code>"API_TIMEOUT_MS": "300000"</code>（5 分钟超时）。上面的提示词已包含此项。</p>
+  </div>
+
+  <!-- 下一步 -->
+  <div class="callout callout-success" style="margin-top: 32px;">
+    <span>🎉</span>
+    <div>
+      <strong>API 配置成功后</strong>，你的基础部署就全部完成了！<br>
+      现在可以开始训练了 → <a href="level-0.html" style="color: var(--green);">前往第 0 关：贪吃蛇游戏</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Claude Code 创业训练营 · API 配置教程</p>
+    <p style="margin-top: 4px;">每人独立 Key，安全又灵活</p>
+  </div>
+
+</div>
+
+<script>
+function copyPrompt(btn, id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 复制';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function copyCode(btn) {
+  const code = btn.parentElement.parentElement.querySelector('code');
+  navigator.clipboard.writeText(code.textContent).then(() => {
+    btn.textContent = '✅ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '复制';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function switchTab(provider) {
+  // 更新 tab content
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + provider).classList.add('active');
+  
+  // 更新 provider card
+  document.querySelectorAll('.provider-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('card-' + provider).classList.add('active');
+  
+  // 滚动到内容
+  setTimeout(() => {
+    document.getElementById('tab-' + provider).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+</script>
+
+</body>
+</html>

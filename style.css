@@ -1,0 +1,702 @@
+/* ===== Claude Code 学习平台 · 共享样式 ===== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --card: #15151f;
+  --card-hover: #1a1a28;
+  --card-border: #2a2a3a;
+  --gold: #ffd700;
+  --gold-glow: rgba(255, 215, 0, 0.4);
+  --green: #00e676;
+  --green-glow: rgba(0, 230, 118, 0.4);
+  --blue: #448aff;
+  --blue-glow: rgba(68, 138, 255, 0.4);
+  --purple: #b388ff;
+  --purple-glow: rgba(179, 136, 255, 0.4);
+  --orange: #ff9100;
+  --red: #ff5252;
+  --locked: #3a3a4a;
+  --text: #ffffff;
+  --text-dim: #8888aa;
+  --text-dimmer: #555570;
+  --code-bg: #0d0d14;
+  --radius: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ===== 导航栏 ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--card-border);
+  padding: 0 20px;
+}
+
+.navbar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.navbar-logo span {
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.navbar-links a.active {
+  color: var(--gold);
+  background: rgba(255, 215, 0, 0.08);
+}
+
+.navbar-mobile {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ===== 容器 ===== */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+.container-narrow {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ===== 页面标题 ===== */
+.page-header {
+  margin-bottom: 36px;
+}
+
+.page-header .breadcrumb {
+  font-size: 0.82rem;
+  color: var(--text-dimmer);
+  margin-bottom: 10px;
+}
+
+.page-header .breadcrumb a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+
+.page-header .breadcrumb a:hover {
+  color: var(--gold);
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.page-header .subtitle {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: var(--card-hover);
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card p {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+/* ===== 代码块 ===== */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 16px 0;
+  position: relative;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.8rem;
+  color: var(--text-dimmer);
+}
+
+.copy-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  color: var(--text-dim);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.copy-btn:hover {
+  background: rgba(255, 215, 0, 0.1);
+  color: var(--gold);
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+.copy-btn.copied {
+  background: rgba(0, 230, 118, 0.1);
+  color: var(--green);
+  border-color: rgba(0, 230, 118, 0.3);
+}
+
+.code-block pre {
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.code-block code {
+  font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #e0e0e8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 终端样式代码 */
+.code-block.terminal code {
+  color: var(--green);
+}
+
+.code-block.terminal code::before {
+  content: '$ ';
+  color: var(--text-dimmer);
+}
+
+/* 提示词样式 */
+.code-block.prompt code {
+  color: var(--gold);
+  font-size: 0.88rem;
+}
+
+/* ===== 步骤 ===== */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.step {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.step-number {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: white;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-content h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.step-content p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+/* ===== 提示框 ===== */
+.callout {
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  font-size: 0.88rem;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.callout-info {
+  background: rgba(68, 138, 255, 0.08);
+  border: 1px solid rgba(68, 138, 255, 0.2);
+  color: var(--blue);
+}
+
+.callout-warning {
+  background: rgba(255, 145, 0, 0.08);
+  border: 1px solid rgba(255, 145, 0, 0.2);
+  color: var(--orange);
+}
+
+.callout-success {
+  background: rgba(0, 230, 118, 0.08);
+  border: 1px solid rgba(0, 230, 118, 0.2);
+  color: var(--green);
+}
+
+.callout-tip {
+  background: rgba(179, 136, 255, 0.08);
+  border: 1px solid rgba(179, 136, 255, 0.2);
+  color: var(--purple);
+}
+
+/* ===== 按钮 ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  color: #000;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--gold-glow);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--text-dim);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, var(--green), #00b0ff);
+  color: #000;
+}
+
+.btn-green:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--green-glow);
+}
+
+/* ===== 技能标签 ===== */
+.skill-tag {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: inline-block;
+  margin: 2px;
+}
+
+/* ===== 底部 ===== */
+.footer {
+  text-align: center;
+  margin-top: 50px;
+  padding: 30px 20px;
+  color: var(--text-dimmer);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.footer a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--gold);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 640px) {
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 60px; left: 0; right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--card-border);
+    flex-direction: column;
+    padding: 10px;
+    gap: 0;
+  }
+  
+  .navbar-links.open {
+    display: flex;
+  }
+  
+  .navbar-links a {
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  
+  .navbar-mobile {
+    display: block;
+  }
+  
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .step {
+    gap: 14px;
+  }
+  
+  .step-number {
+    width: 30px; height: 30px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== 协同教程 · WorkBuddy 提示词卡片 ===== */
+.prompt-card {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.06), rgba(179, 136, 255, 0.06));
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 14px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.prompt-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: rgba(255, 215, 0, 0.05);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+}
+
+.prompt-card-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.prompt-card-label .wb-icon {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #000;
+  font-weight: 800;
+}
+
+.prompt-card-body {
+  padding: 16px 18px;
+}
+
+.prompt-card-body pre {
+  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #e8e8f0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ===== 步骤类型标识 ===== */
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.step-badge-auto {
+  background: rgba(0, 230, 118, 0.1);
+  color: var(--green);
+  border: 1px solid rgba(0, 230, 118, 0.2);
+}
+
+.step-badge-manual {
+  background: rgba(255, 145, 0, 0.1);
+  color: var(--orange);
+  border: 1px solid rgba(255, 145, 0, 0.2);
+}
+
+/* ===== API 提供商卡片 ===== */
+.provider-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.provider-card {
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.provider-card:hover {
+  border-color: var(--purple);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(179, 136, 255, 0.15);
+}
+
+.provider-card.active {
+  border-color: var(--gold);
+  background: rgba(255, 215, 0, 0.04);
+}
+
+.provider-card .provider-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.provider-card .provider-price {
+  font-size: 0.8rem;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.provider-card .provider-desc {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.provider-card .provider-badge {
+  position: absolute;
+  top: 12px; right: 12px;
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.provider-badge-recommend {
+  background: rgba(255, 215, 0, 0.15);
+  color: var(--gold);
+}
+
+.provider-badge-cheap {
+  background: rgba(0, 230, 118, 0.15);
+  color: var(--green);
+}
+
+/* ===== Tab 系统 ===== */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--card-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-btn {
+  padding: 10px 18px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* ===== 部署流程时间线 ===== */
+.deploy-timeline {
+  position: relative;
+  padding-left: 28px;
+  margin: 20px 0;
+}
+
+.deploy-timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--green), var(--blue), var(--purple));
+  border-radius: 1px;
+}
+
+.deploy-timeline-item {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.deploy-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -23px; top: 4px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--green);
+}
+
+.deploy-timeline-item.blue::before { border-color: var(--blue); }
+.deploy-timeline-item.purple::before { border-color: var(--purple); }
+.deploy-timeline-item.gold::before { border-color: var(--gold); }
+
+.deploy-timeline-item h4 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.deploy-timeline-item p {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+/* ===== 动画 ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.fade-in-delay-1 { animation: fadeInUp 0.6s ease 0.1s forwards; opacity: 0; }
+.fade-in-delay-2 { animation: fadeInUp 0.6s ease 0.2s forwards; opacity: 0; }
+.fade-in-delay-3 { animation: fadeInUp 0.6s ease 0.3s forwards; opacity: 0; }
+
+/* ===== 响应式补充 ===== */
+@media (max-width: 640px) {
+  .provider-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .prompt-card-body pre {
+    font-size: 0.8rem;
+  }
+}

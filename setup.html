@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基础部署 · WorkBuddy + Claude Code 协同安装指南</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html">通关之路</a>
+      <a href="setup.html" class="active">基础部署</a>
+      <a href="api-config.html">API配置</a>
+      <a href="level-0.html">第0关</a>
+      <a href="level-1.html">第1关</a>
+      <a href="level-2.html">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-narrow">
+
+  <div class="page-header">
+    <div class="breadcrumb"><a href="index.html">首页</a> / 基础部署</div>
+    <h1>🚀 基础部署 · 协同安装指南</h1>
+    <p class="subtitle">WorkBuddy + Claude Code + GitHub — 三件套一次配齐</p>
+  </div>
+
+  <!-- 协同模式说明 -->
+  <div class="callout callout-info">
+    <span>💡</span>
+    <div>
+      <strong>本教程的特别之处</strong><br>
+      你不需要手动敲命令。每一步都有一段「复制给 WorkBuddy」的提示词，<strong>直接粘贴到 WorkBuddy 对话框</strong>，它会帮你自动完成安装和配置。你只需要在需要注册账号的地方动动手。
+    </div>
+  </div>
+
+  <!-- 部署时间线概览 -->
+  <div class="card">
+    <h3>📋 部署清单</h3>
+    <div class="deploy-timeline">
+      <div class="deploy-timeline-item">
+        <h4>① 下载安装 WorkBuddy <span class="step-badge step-badge-manual">手动</span></h4>
+        <p>AI 助手客户端，本教程的协同执行者</p>
+      </div>
+      <div class="deploy-timeline-item blue">
+        <h4>② 安装 Claude Code <span class="step-badge step-badge-auto">WorkBuddy 自动</span></h4>
+        <p>终端 AI 编程工具，你写代码的主力</p>
+      </div>
+      <div class="deploy-timeline-item purple">
+        <h4>③ 注册 GitHub 账号 <span class="step-badge step-badge-manual">手动</span></h4>
+        <p>代码托管平台，部署网站用的就是它</p>
+      </div>
+      <div class="deploy-timeline-item blue">
+        <h4>④ 配置 GitHub CLI <span class="step-badge step-badge-auto">WorkBuddy 自动</span></h4>
+        <p>让 WorkBuddy 能帮你上传代码、部署网站</p>
+      </div>
+      <div class="deploy-timeline-item gold">
+        <h4>⑤ 配置 API 连接 <span class="step-badge step-badge-manual">单独教程</span></h4>
+        <p>让 Claude Code 连上 AI 大模型 → <a href="api-config.html" style="color:var(--gold);">前往 API 配置教程</a></p>
+      </div>
+      <div class="deploy-timeline-item">
+        <h4>⑥ 验证一切就绪 <span class="step-badge step-badge-auto">WorkBuddy 自动</span></h4>
+        <p>一键检查所有工具是否安装成功</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps" style="margin-top: 32px;">
+
+    <!-- ========== 步骤 1: WorkBuddy ========== -->
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>下载安装 WorkBuddy <span class="step-badge step-badge-manual">手动操作</span></h4>
+        <p>WorkBuddy 是你的 AI 助手客户端，后续所有安装步骤都通过它来执行。如果你正在用 WorkBuddy 看这个页面，说明已经装好了，直接跳到第 2 步。</p>
+        
+        <div class="callout callout-tip">
+          <span>✅</span>
+          <div>
+            <strong>如果你已经在用 WorkBuddy</strong><br>
+            恭喜，这一步已完成！直接往下看。
+          </div>
+        </div>
+
+        <p><strong>如果还没安装：</strong></p>
+        <p>前往 WorkBuddy 官网下载对应系统的安装包，安装后用微信扫码登录即可。</p>
+        
+        <div style="margin-top: 12px;">
+          <a href="https://www.codebuddy.cn" class="btn btn-primary" target="_blank">📥 下载 WorkBuddy</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 步骤 2: Claude Code ========== -->
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>安装 Claude Code <span class="step-badge step-badge-auto">复制给 WorkBuddy</span></h4>
+        <p>Claude Code 是 Anthropic 出品的终端 AI 编程工具。用自然语言描述需求，它直接帮你写代码、创建文件、运行命令。以下提示词复制给 WorkBuddy，它会帮你完成全部安装。</p>
+        
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <div class="prompt-card-label">
+              <span class="wb-icon">W</span>
+              复制以下提示词 → 粘贴给 WorkBuddy
+            </div>
+            <button class="copy-btn" onclick="copyPrompt(this, 'prompt-cc')">📋 复制</button>
+          </div>
+          <div class="prompt-card-body">
+            <pre id="prompt-cc">帮我安装 Claude Code。具体步骤：
+1. 检查我的电脑是否已安装 Node.js（需要 18 以上版本），如果没有安装请帮我安装
+2. 执行 npm install -g @anthropic-ai/claude-code 全局安装 Claude Code
+3. 安装完成后运行 claude --version 验证是否安装成功
+4. 如果 claude 命令找不到，请帮我把 npm 全局安装路径加到 PATH 环境变量（~/.zshrc）里
+5. 最后告诉我安装结果和 Claude Code 的版本号</pre>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <span>⏱</span>
+          <div>
+            <strong>预计耗时：</strong>1-3 分钟（取决于网速）<br>
+            <strong>安装过程中 WorkBuddy 可能会请求权限</strong>，点「允许」即可。它可能需要执行终端命令来安装软件。
+          </div>
+        </div>
+
+        <div class="callout callout-success">
+          <span>✅</span>
+          <div>
+            <strong>验证标准：</strong>WorkBuddy 告诉你 Claude Code 版本号（类似 <code>v2.1.x</code>），说明安装成功。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 步骤 3: GitHub 注册 ========== -->
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>注册 GitHub 账号 <span class="step-badge step-badge-manual">手动操作</span></h4>
+        <p>GitHub 是全球最大的代码托管平台。你做的所有项目都会部署在这里，免费、永久、全球可访问。这一步需要你自己注册，因为涉及个人信息。</p>
+        
+        <div style="margin-top: 12px; margin-bottom: 16px;">
+          <a href="https://github.com/signup" class="btn btn-primary" target="_blank">🔗 前往 GitHub 注册</a>
+        </div>
+
+        <p><strong>注册步骤：</strong></p>
+        <div class="card" style="padding: 16px; margin-top: 8px;">
+          <p>1. 打开 <a href="https://github.com/signup" style="color: var(--blue);">github.com/signup</a></p>
+          <p>2. 输入<strong>邮箱</strong>（建议常用邮箱）</p>
+          <p>3. 设置<strong>密码</strong>（至少 15 个字符，或 8 个字符+数字+小写字母）</p>
+          <p>4. 设置<strong>用户名</strong>（英文，这是你的 GitHub 身份标识，比如 <code>chenyuqiyuki</code>）</p>
+          <p>5. 完成验证（邮箱验证码 / 拼图验证）</p>
+          <p>6. 免费计划选 <strong>Free</strong> 即可</p>
+        </div>
+
+        <div class="callout callout-tip">
+          <span>📝</span>
+          <div>
+            <strong>记住你的用户名！</strong>后续部署网站时，你的网址格式是 <code>https://用户名.github.io/项目名/</code>。注册完成后回来继续下一步。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 步骤 4: GitHub CLI ========== -->
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>配置 GitHub CLI <span class="step-badge step-badge-auto">复制给 WorkBuddy</span></h4>
+        <p>GitHub CLI（gh 命令）让 WorkBuddy 能帮你创建仓库、上传代码、部署网站。以下是两段提示词，按顺序操作。</p>
+
+        <p><strong>第一段：安装 gh 工具</strong></p>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <div class="prompt-card-label">
+              <span class="wb-icon">W</span>
+              复制以下提示词 → 粘贴给 WorkBuddy
+            </div>
+            <button class="copy-btn" onclick="copyPrompt(this, 'prompt-gh1')">📋 复制</button>
+          </div>
+          <div class="prompt-card-body">
+            <pre id="prompt-gh1">帮我安装 GitHub CLI 工具。具体步骤：
+1. 检查系统是否已安装 gh 命令，如果已安装就跳过
+2. 如果没有安装，下载最新版 GitHub CLI 的 macOS 二进制文件（arm64 架构）
+3. 安装到 ~/bin/ 目录下
+4. 把 ~/bin 加到我的 PATH 环境变量（~/.zshrc）里
+5. 验证 gh --version 是否可用
+6. 告诉我安装结果</pre>
+          </div>
+        </div>
+
+        <p style="margin-top: 20px;"><strong>第二段：登录 GitHub</strong></p>
+        <p>gh 安装好后，需要登录你的 GitHub 账号。这一步 WorkBuddy 会引导你操作，但需要你在浏览器里授权。</p>
+        
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <div class="prompt-card-label">
+              <span class="wb-icon">W</span>
+              复制以下提示词 → 粘贴给 WorkBuddy
+            </div>
+            <button class="copy-btn" onclick="copyPrompt(this, 'prompt-gh2')">📋 复制</button>
+          </div>
+          <div class="prompt-card-body">
+            <pre id="prompt-gh2">帮我登录 GitHub CLI。具体步骤：
+1. 运行 gh auth login 命令开始登录流程
+2. 选择 GitHub.com
+3. 选择 HTTPS 协议
+4. 选择用浏览器登录（Login with a web browser）
+5. 它会显示一个一次性验证码，并打开浏览器
+6. 把验证码粘贴到浏览器里，点 Authorize 授权
+7. 登录完成后运行 gh auth status 验证是否成功
+8. 告诉我登录结果和我的 GitHub 用户名</pre>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <span>⚠️</span>
+          <div>
+            <strong>如果浏览器登录不成功</strong>，可以改用 Personal Access Token 方式：<br>
+            1. 打开 <a href="https://github.com/settings/tokens/new" style="color: var(--orange);">github.com/settings/tokens/new</a><br>
+            2. Note 填 <code>workbuddy</code>，Expiration 选 <code>No expiration</code><br>
+            3. 勾选 <code>repo</code> 权限，点 Generate token<br>
+            4. 把生成的 <code>ghp_</code> 开头的密钥发给 WorkBuddy
+          </div>
+        </div>
+
+        <div class="callout callout-success">
+          <span>✅</span>
+          <div>
+            <strong>验证标准：</strong>WorkBuddy 告诉你 <code>Logged in to github.com account 你的用户名</code>，说明登录成功。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 步骤 5: API 配置指引 ========== -->
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>配置 API 连接 <span class="step-badge step-badge-manual">单独教程</span></h4>
+        <p>Claude Code 需要连接 AI 大模型才能工作。API 是访问 AI 模型的"钥匙"，<strong>每个人的 API Key 都是独立的</strong>，不能共用。</p>
+        
+        <div class="callout callout-warning">
+          <span>🔐</span>
+          <div>
+            <strong>为什么 API 要单独配置？</strong><br>
+            API Key 涉及个人账户和费用，不能共享。你需要自己注册一个 AI 模型服务平台，获取专属 Key。好消息是：最便宜的方案一天只要几毛钱。
+          </div>
+        </div>
+
+        <p>我们准备了详细的 API 配置教程，包含 4 种方案（从最便宜到最省心），每种都有复制给 WorkBuddy 的提示词：</p>
+        
+        <div style="margin-top: 12px;">
+          <a href="api-config.html" class="btn btn-primary">→ 前往 API 配置教程</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 步骤 6: 验证 ========== -->
+    <div class="step">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <h4>验证一切就绪 <span class="step-badge step-badge-auto">复制给 WorkBuddy</span></h4>
+        <p>完成以上所有步骤后，运行一次全面检查，确保所有工具都配置正确，可以开始做项目了。</p>
+        
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <div class="prompt-card-label">
+              <span class="wb-icon">W</span>
+              复制以下提示词 → 粘贴给 WorkBuddy
+            </div>
+            <button class="copy-btn" onclick="copyPrompt(this, 'prompt-verify')">📋 复制</button>
+          </div>
+          <div class="prompt-card-body">
+            <pre id="prompt-verify">帮我验证基础部署环境是否全部就绪。请依次检查：
+1. WorkBuddy 是否正常运行（我们现在在对话，说明应该没问题）
+2. Claude Code 是否安装成功 — 运行 claude --version
+3. GitHub CLI 是否安装成功 — 运行 gh --version
+4. GitHub 是否已登录 — 运行 gh auth status
+5. API 是否已配置 — 检查 ~/.zshrc 里是否有 ANTHROPIC_BASE_URL 和 ANTHROPIC_AUTH_TOKEN
+6. claude 命令是否在 PATH 中可用 — 运行 which claude
+
+最后用表格告诉我每项的状态（✅就绪 / ❌未就绪），如果有未就绪的项目，告诉我怎么修复。</pre>
+          </div>
+        </div>
+
+        <div class="callout callout-success">
+          <span>🎉</span>
+          <div>
+            <strong>全部就绪后</strong>，恭喜你完成基础部署！现在可以开始第一关训练了 → <a href="level-0.html" style="color: var(--green);">前往第 0 关</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 常见问题 -->
+  <div class="card" style="margin-top: 40px;">
+    <h3>❓ 常见问题</h3>
+    
+    <p><strong>Q: 安装 Claude Code 时报权限错误怎么办？</strong></p>
+    <p>把错误信息发给 WorkBuddy，它会帮你解决。常见方案是用 Homebrew 安装 Node.js 或调整 npm 全局目录权限。</p>
+    
+    <p style="margin-top: 16px;"><strong>Q: gh auth login 浏览器打不开怎么办？</strong></p>
+    <p>改用 Personal Access Token 方式（见第 4 步的提示框），在网页上生成 Token 后发给 WorkBuddy。</p>
+    
+    <p style="margin-top: 16px;"><strong>Q: 我是 Windows 系统可以用吗？</strong></p>
+    <p>WorkBuddy 支持 macOS 和 Windows。Claude Code 也支持 Windows，但部分命令略有不同。提示词里说明你的系统即可。</p>
+    
+    <p style="margin-top: 16px;"><strong>Q: 没有 Node.js 可以吗？</strong></p>
+    <p>可以！第 2 步的提示词里已经包含了"如果没有安装 Node.js 就帮我安装"的指令，WorkBuddy 会自动处理。</p>
+  </div>
+
+  <div class="footer">
+    <p>Claude Code 创业训练营 · 基于 WorkBuddy + Claude Code 协同模式</p>
+    <p style="margin-top: 4px;">从零到变现，每一步都有 AI 帮你执行</p>
+  </div>
+
+</div>
+
+<script>
+function copyPrompt(btn, id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 复制';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

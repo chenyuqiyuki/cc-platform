@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3关 · 实用工具网站 · Claude Code 创业训练营</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html">通关之路</a>
+      <a href="setup.html">基础部署</a>
+      <a href="api-config.html">API配置</a>
+      <a href="level-0.html">第0关</a>
+      <a href="level-1.html">第1关</a>
+      <a href="level-2.html">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-narrow">
+  
+  <div class="page-header">
+    <div class="breadcrumb"><a href="index.html">首页</a> / 第3关</div>
+    <h1>🔧 第3关 · 实用工具网站</h1>
+    <p class="subtitle">做一次，持续来流量 — 真正的被动收入</p>
+  </div>
+  
+  <div class="callout callout-info">
+    <span>🔒</span>
+    <div><strong>通关状态：未解锁</strong> — 完成第2关后开启</div>
+  </div>
+  
+  <div class="card">
+    <h3>🎯 这一关你将学会</h3>
+    <p>• File API（用户上传文件）</p>
+    <p>• Canvas 图像处理（压缩、裁剪、滤镜）</p>
+    <p>• LocalStorage 数据持久化</p>
+    <p>• 工具型产品的设计思维</p>
+    <p>• Google AdSense 广告接入</p>
+  </div>
+  
+  <div class="callout callout-tip">
+    <span>💰</span>
+    <div><strong>变现逻辑：</strong>工具网站做一次，只要有人搜索就能持续来流量。挂 Google 广告，有人点就有收入，是真正的被动收入。</div>
+  </div>
+  
+  <div class="page-header" style="margin-top: 36px;">
+    <h1 style="font-size: 1.4rem;">📋 预习内容</h1>
+  </div>
+  
+  <div class="card">
+    <h3>📷 项目：在线图片压缩器</h3>
+    <p>用户上传图片，自动压缩并下载。支持批量压缩、质量调节、格式转换。</p>
+  </div>
+  
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>粘贴提示词</h4>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>帮我做一个在线图片压缩工具网站，保存到 ~/Desktop/image-compressor.html。要求：
+1. 单个 HTML 文件，现代简洁设计
+2. 拖拽上传或点击上传图片
+3. 支持调节压缩质量（滑块 1-100）
+4. 实时预览压缩前后对比
+5. 显示压缩前后的文件大小和压缩率
+6. 支持批量上传和批量下载
+7. 支持转换格式（JPEG/PNG/WebP）
+8. 所有处理在浏览器本地完成，不上传服务器
+9. 响应式设计，手机端完美适配</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>部署 + 接入广告</h4>
+        <p>部署到 GitHub Pages 后，申请 Google AdSense 广告位。有流量后就有被动收入。</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>💡 其他工具点子</h3>
+    <p>• 简历生成器（填表自动生成漂亮简历，高级模板收费）</p>
+    <p>• 表情包生成器（上传图片加文字）</p>
+    <p>• 税率/贷款计算器</p>
+    <p>• 二维码生成器</p>
+    <p>• 颜色搭配器（设计师工具）</p>
+    <p>• Markdown 转 HTML 工具</p>
+  </div>
+  
+  <div class="footer">
+    <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="level-2.html">上一关</a></p>
+  </div>
+  
+</div>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

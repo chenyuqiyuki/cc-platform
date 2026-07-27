@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第0关 · 贪吃蛇游戏 · Claude Code 创业训练营</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">🎮 <span>CC训练营</span></a>
+    <button class="navbar-mobile" onclick="document.querySelector('.navbar-links').classList.toggle('open')">☰</button>
+    <div class="navbar-links">
+      <a href="index.html">通关之路</a>
+      <a href="setup.html">基础部署</a>
+      <a href="api-config.html">API配置</a>
+      <a href="level-0.html" class="active">第0关</a>
+      <a href="level-1.html">第1关</a>
+      <a href="level-2.html">第2关</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-narrow">
+  
+  <div class="page-header">
+    <div class="breadcrumb"><a href="index.html">首页</a> / 第0关</div>
+    <h1>🐍 第0关 · 贪吃蛇游戏</h1>
+    <p class="subtitle">用一句话生成可玩游戏，部署到全球可访问的网址</p>
+  </div>
+  
+  <div class="callout callout-success">
+    <span>✅</span>
+    <div><strong>通关状态：已完成</strong> — <a href="https://chenyuqiyuki.github.io/snake-game/" target="_blank" style="color:var(--green)">查看通关作品 →</a></div>
+  </div>
+  
+  <!-- 你将学会 -->
+  <div class="card">
+    <h3>🎯 这一关你将学会</h3>
+    <p>• 用自然语言描述需求，让 Claude Code 自动生成完整代码</p>
+    <p>• HTML + CSS + JavaScript 的基本结构</p>
+    <p>• Canvas 画布绘图和游戏循环</p>
+    <p>• 手机触屏交互（滑动手势）</p>
+    <p>• GitHub Pages 部署上线</p>
+  </div>
+  
+  <!-- 步骤 -->
+  <div class="page-header" style="margin-top: 36px;">
+    <h1 style="font-size: 1.4rem;">📋 操作步骤</h1>
+  </div>
+  
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>启动 Claude Code</h4>
+        <p>打开终端，输入 <code>claude</code> 启动 Claude Code 交互界面。</p>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>粘贴提示词</h4>
+        <p>将下面的提示词复制粘贴到 Claude Code 输入框，回车发送：</p>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词 — 复制这段发给 Claude Code</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>帮我用 HTML+CSS+JavaScript 写一个贪吃蛇游戏，保存到 ~/Desktop/snake-game.html。要求：
+1. 单个 html 文件，包含所有代码
+2. 暗色主题，霓虹风格，蛇身用渐变色
+3. 方向键控制移动，不能反向撞自己
+4. 有分数显示、最高分记录
+5. 游戏结束按空格重新开始
+6. 画布 400x400，格子 20px</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>预览游戏</h4>
+        <p>Claude Code 会自动创建文件。完成后在终端输入：</p>
+        <div class="code-block terminal">
+          <div class="code-header"><span>终端</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>open ~/Desktop/snake-game.html</code></pre>
+        </div>
+        <p>浏览器会弹出游戏，方向键控制就能玩了！</p>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>加手机触屏控制</h4>
+        <p>电脑能玩了，但手机没有方向键。在 Claude Code 里输入：</p>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>给 ~/Desktop/snake-game.html 加上手机触屏控制：手指上下左右滑动来控制蛇的方向，同时让页面适配手机屏幕，禁止缩放，全屏显示。</code></pre>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>部署到 GitHub Pages（永久上线）</h4>
+        <p>注册 GitHub 账号（<a href="https://github.com" target="_blank" style="color:var(--blue)">github.com</a>），然后让 Claude Code 帮你上传：</p>
+        <div class="code-block prompt">
+          <div class="code-header"><span>📝 提示词</span><button class="copy-btn" onclick="copyCode(this)">复制</button></div>
+          <pre><code>帮我把 ~/Desktop/snake-game.html 部署到 GitHub Pages。我的 GitHub 用户名是 [你的用户名]。</code></pre>
+        </div>
+        <div class="callout callout-tip">
+          <span>💡</span>
+          <div>也可以在终端用 <code>gh</code> 命令行工具操作，具体见安装指南。</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <h4>🎉 通关！</h4>
+        <p>部署完成后你会得到一个永久网址，任何手机、任何网络都能访问。发给朋友炫耀吧！</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 技巧 -->
+  <div class="page-header" style="margin-top: 36px;">
+    <h1 style="font-size: 1.4rem;">💡 进阶玩法</h1>
+  </div>
+  
+  <div class="card">
+    <p>在 Claude Code 里继续对话，试试这些修改：</p>
+    <div class="code-block prompt">
+      <div class="code-header"><span>试着跟 Claude Code 说这些</span></div>
+      <pre><code>"加个音效，吃到食物有叮的一声"
+"蛇的速度随分数递增，越来越快"
+"加个暂停功能，按 P 暂停"
+"换成像素风格的美工"
+"加个障碍物模式"</code></pre>
+    </div>
+    <p>每改一次，刷新浏览器就能看到新效果。这就是 AI 编程的魔力——用自然语言改代码。</p>
+  </div>
+  
+  <!-- 下一步 -->
+  <div class="callout callout-success" style="margin-top: 36px;">
+    <span>🎓</span>
+    <div>
+      <strong>通关了？进入第 1 关！</strong><br>
+      <a href="level-1.html" style="color: var(--green); text-decoration: underline;">👉 第1关 · 个人作品集网页</a>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <p>🎮 Claude Code 创业训练营 · <a href="index.html">返回首页</a> · <a href="setup.html">基础部署</a>
+      <a href="api-config.html">API配置</a></p>
+  </div>
+  
+</div>
+
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.nextElementSibling.querySelector('code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ 已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
